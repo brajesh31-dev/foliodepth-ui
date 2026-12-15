@@ -1,0 +1,9 @@
+{
+  "name":"foliodepth-ui",
+  "version":"1.0.0",
+  "private":true,
+  "type":"module",
+  "scripts":{"test":"node --test","test:browser":"node scripts/browser.mjs","build":"node scripts/stage.mjs"},
+  "devDependencies":{"playwright":"1.66.0"},
+  "engines":{"node":">=22"}
+}
