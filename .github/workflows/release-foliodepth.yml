@@ -1,0 +1,108 @@
+name: Release FolioDepth component or template
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: Publish exactly one component package or the template archive
+        required: true
+        type: choice
+        options:
+          - aperture-compare
+          - print-fan
+          - template
+      verified_sha:
+        description: Exact main SHA with passing hosted gates and matching Pages
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: foliodepth-individual-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'brajesh31-dev/foliodepth-ui' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+      packages: write
+      issues: read
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERIFIED_SHA: ${{ inputs.verified_sha }}
+      KIND: ${{ inputs.kind }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .node-version
+          registry-url: https://npm.pkg.github.com
+          scope: '@brajesh31-dev'
+      - name: Verify exact source and public Pages gates
+        run: |
+          [[ "$VERIFIED_SHA" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$VERIFIED_SHA" ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" == "$VERIFIED_SHA" ]]
+          for f in quality.yml codeql.yml security.yml; do
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$f/runs?head_sha=$VERIFIED_SHA&branch=main&per_page=5" --jq '.workflow_runs[0].conclusion')" == success ]]
+          done
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/branches?per_page=2" --jq length)" == 1 ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=1" --jq length)" == 0 ]]
+          [[ "$(curl -fsSL "https://brajesh31-dev.github.io/foliodepth-ui/revision.txt")" == "$VERIFIED_SHA" ]]
+      - name: Publish one artifact and verify it
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          case "$KIND" in
+            aperture-compare) title="Aperture Compare";;
+            print-fan) title="Print Fan";;
+            template) title="FolioDepth UI Starter Template";;
+            *) exit 1;;
+          esac
+          if [[ "$KIND" == template ]]; then
+            version="$(node -p 'require("./package.json").version')"
+            file="foliodepth-ui-template-$version.zip"
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .is_template)" == true ]]
+          else
+            version="$(node -p "require('./components/$KIND/package.json').version")"
+            file="brajesh31-dev-$KIND-$version.tgz"
+          fi
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="$KIND-v$version"
+          mkdir artifacts
+          if gh release view "$tag" >/dev/null 2>&1; then
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)" == "$VERIFIED_SHA" ]]
+            gh release download "$tag" --dir artifacts
+            (cd artifacts && sha256sum -c SHA256SUMS.txt)
+          else
+            if [[ "$KIND" == template ]]; then
+              git archive --format=zip --prefix=foliodepth-ui/ -o "artifacts/$file" "$VERIFIED_SHA"
+              zipinfo -1 "artifacts/$file" | grep -Fx foliodepth-ui/TEMPLATE.md
+              zipinfo -1 "artifacts/$file" | grep -Fx foliodepth-ui/components/scroll-card-stack/index.js
+              zipinfo -1 "artifacts/$file" | grep -Fx foliodepth-ui/components/aperture-compare/index.js
+              zipinfo -1 "artifacts/$file" | grep -Fx foliodepth-ui/components/print-fan/index.js
+            else
+              npm pack "./components/$KIND" --pack-destination artifacts
+            fi
+            (cd artifacts && sha256sum "$file" > SHA256SUMS.txt)
+            gh release create "$tag" "artifacts/$file" artifacts/SHA256SUMS.txt --target "$VERIFIED_SHA" --title "$title v$version" --generate-notes
+          fi
+          if [[ "$KIND" == template ]]; then exit 0; fi
+          registry=https://npm.pkg.github.com
+          name="@brajesh31-dev/$KIND"
+          archive="./artifacts/$file"
+          tar -xOzf "$archive" package/package.json | jq -e --arg name "$name" --arg version "$version" '.name == $name and .version == $version' >/dev/null
+          if ! npm view "$name@$version" version --registry="$registry" > registry-version.txt 2> registry-error.txt; then
+            grep -q E404 registry-error.txt || { cat registry-error.txt >&2; exit 1; }
+            npm publish "$archive" --registry="$registry"
+          fi
+          expected="sha512-$(openssl dgst -sha512 -binary "$archive" | base64 -w0)"
+          for try in 1 2 3 4 5; do
+            got="$(npm view "$name@$version" dist.integrity --registry="$registry" 2>/dev/null || true)"
+            [[ "$got" != "$expected" ]] || exit 0
+            sleep 6
+          done
+          exit 1
