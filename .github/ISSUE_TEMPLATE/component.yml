@@ -1,0 +1,11 @@
+name: Component issue
+description: Report a reproducible issue with a component or its standalone demo.
+body:
+  - type: input
+    id: control
+    attributes: {label: Component name and package version}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: Steps and observed behavior, description: "Mention desktop or touch, browser and reduced-motion setting if relevant."}
+    validations: {required: true}
