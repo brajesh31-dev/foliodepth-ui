@@ -1,0 +1,80 @@
+name: Release Scroll Card Stack
+on:
+  workflow_dispatch:
+    inputs:
+      verified_sha:
+        description: Exact main SHA with green hosted checks and matching Pages revision
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: scroll-card-stack-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+      packages: write
+      issues: read
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERIFIED_SHA: ${{ inputs.verified_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .node-version
+          registry-url: https://npm.pkg.github.com
+          scope: '@brajesh31-dev'
+      - name: Verify exact source and public gallery gates
+        run: |
+          [[ "$VERIFIED_SHA" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$VERIFIED_SHA" ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" == "$VERIFIED_SHA" ]]
+          for f in quality.yml codeql.yml security.yml; do
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$f/runs?head_sha=$VERIFIED_SHA&branch=main&per_page=5" --jq '.workflow_runs[0].conclusion')" == success ]]
+          done
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/branches?per_page=2" --jq length)" == 1 ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=1" --jq length)" == 0 ]]
+          [[ "$(curl -fsSL "https://brajesh31-dev.github.io/foliodepth-ui/revision.txt")" == "$VERIFIED_SHA" ]]
+      - name: Package and release only Scroll Card Stack
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          name=@brajesh31-dev/scroll-card-stack
+          v="$(node -p 'require("./components/scroll-card-stack/package.json").version')"
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="scroll-card-stack-v$v"
+          mkdir -p artifacts
+          if gh release view "$tag" >/dev/null 2>&1; then
+             [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)" == "$VERIFIED_SHA" ]]
+             gh release download "$tag" --dir artifacts
+             (cd artifacts && sha256sum -c SHA256SUMS.txt)
+          else
+             npm test
+             npm run build
+             (cd components/scroll-card-stack && npm pack --pack-destination ../../artifacts)
+             (cd dist && find . -exec touch -t 202601010000 {} + && find . -type f -print | LC_ALL=C sort | zip -Xq "../artifacts/scroll-card-stack-$v-browser.zip" -@)
+             (cd artifacts && sha256sum -- *.tgz *.zip > SHA256SUMS.txt)
+             gh release create "$tag" artifacts/* --target "$VERIFIED_SHA" --title "Scroll Card Stack v$v" --generate-notes
+          fi
+          tgz="./artifacts/brajesh31-dev-scroll-card-stack-$v.tgz"
+          tar -xOzf "$tgz" package/package.json | jq -e --arg n "$name" --arg v "$v" '.name == $n and .version == $v' >/dev/null
+          registry=https://npm.pkg.github.com
+          if ! npm view "$name@$v" version --registry="$registry" > registry-version.txt 2> registry-error.txt; then
+             grep -q E404 registry-error.txt || { cat registry-error.txt >&2; exit 1; }
+             npm publish "$tgz" --registry="$registry"
+          fi
+          expected="sha512-$(openssl dgst -sha512 -binary "$tgz" | base64 -w0)"
+          for try in 1 2 3 4 5; do
+             actual="$(npm view "$name@$v" dist.integrity --registry="$registry" 2>/dev/null || true)"
+             [[ "$actual" != "$expected" ]] || exit 0
+             sleep 6
+          done
+          exit 1
