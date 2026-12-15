@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101711">
+<title>Scroll Card Stack · FolioDepth UI</title>
+<script type="module" src="./index.js"></script>
+<style>
+:root{color-scheme:dark;background:#101711;color:#f0ecd8;font:15px system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}a{color:#f2e3ac;text-underline-offset:4px}
+.skip{position:absolute;inset:0 auto auto 12px;transform:translateY(-180%);z-index:10;padding:12px;background:#131914}.skip:focus{transform:none}
+.header{position:absolute;z-index:3;inset:0 0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:22px max(19px,5.3vw);border-bottom:1px solid #eadfba26;pointer-events:none;font:650 10px monospace;letter-spacing:.12em;color:#ded6b8}.header a{pointer-events:auto;text-decoration:none}
+fd-scroll-card-stack{--sstack-bg:#101711;--sstack-width:400px;--sstack-radius:19px;--sstack-text:#f3edd9;min-height:100vh;display:block}
+.card{background:#253327;color:#faf4de;border:1px solid #e4dfc226}.card picture,.card img{position:absolute;width:100%;height:100%;inset:0;display:block;object-fit:cover}.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#10161015 0%,transparent 35%,#11191006 47%,#10150bb5 75%,#0b0e0bf5 100%);pointer-events:none}
+.folio{position:absolute;z-index:1;top:17px;left:20px;right:18px;display:flex;justify-content:space-between;color:#fff6d5;font:650 10px monospace;letter-spacing:.12em;text-shadow:0 1px 3px #000}
+.card .copy{position:absolute;z-index:1;inset:auto 23px 29px}.copy p{max-width:31ch;line-height:1.48;color:#eee9d6;margin:0;font-size:14px}.copy h2{font:italic 400 clamp(29px,3.55vw,46px)/.94 Georgia,serif;letter-spacing:-.056em;margin:0 0 10px}
+.section-end{max-width:950px;margin:0 auto;padding:62px 25px 78px;border-top:1px solid #c8c39637;color:#d9dabf}.section-end h2{color:#f2edd4;max-width:20ch;font:normal clamp(34px,6vw,67px)/.94 Georgia,serif;letter-spacing:-.058em;margin:0 0 17px}.section-end p{max-width:50ch;line-height:1.65}.section-end .links{display:flex;gap:18px;flex-wrap:wrap}.foot{font:600 10px monospace;letter-spacing:.13em;color:#c9c49d;text-align:center;border-top:1px solid #b3b28b33;margin:0 19px;padding:17px 0}
+@media(max-width:550px){.header{padding:12px 14px;font-size:8px}.card .copy{inset:auto 17px 23px}.copy p{font-size:12px}.card .folio{top:11px;left:14px;font-size:8px}.section-end{padding-top:39px}}
+@media(prefers-reduced-motion:reduce){.header{position:relative}}
+</style>
+<a href="#stack" class="skip">Skip to the cards</a>
+<header class="header"><span>FOLIODEPTH UI / COMPONENT 01</span><a href="#stack">SCROLL TO LAYER ↓</a><a href="./README.md">GUIDE ↗</a></header>
+<main>
+<fd-scroll-card-stack id="stack" controls aria-label="Four workshop studies">
+ <span slot="heading">The Quiet Workshop</span>
+ <article class="card"><img src="./demo-assets/notebook.jpg" alt="Open field notebook with fern specimens on dark wood" width="540" height="720">
+  <div class="folio"><span>STUDY / 01</span><span>GRAPHITE</span></div><div class="copy"><h2>Field notes</h2><p>Fern, cotton paper and the first marks of a morning study.</p></div></article>
+ <article class="card"><img src="./demo-assets/vessel.jpg" alt="A hand-thrown green vessel with a camellia floating inside" width="540" height="720">
+  <div class="folio"><span>STUDY / 02</span><span>GLAZE</span></div><div class="copy"><h2>Still water</h2><p>Soft green glaze catches the light at the edge of a shallow bowl.</p></div></article>
+ <article class="card"><img src="./demo-assets/tools.jpg" alt="Brass scissors with red thread and indigo cloth" width="540" height="720">
+  <div class="folio"><span>STUDY / 03</span><span>THREAD</span></div><div class="copy"><h2>Cut and measure</h2><p>Warm brass, indigo cloth and a spool of scarlet silk.</p></div></article>
+ <article class="card"><img src="./demo-assets/binding.jpg" alt="Green handbound book and cream envelope with a red wax seal" width="540" height="720">
+  <div class="folio"><span>STUDY / 04</span><span>VELLUM</span></div><div class="copy"><h2>The final binding</h2><p>Folded paper, red wax and the last quiet layer of the work.</p></div></article>
+</fd-scroll-card-stack>
+<section class="section-end">
+ <p>THE STACK RELEASES HERE · SCROLL BACK TO REVERSE IT</p>
+ <h2>Every layer follows the scroll.</h2>
+ <p>Cards rise one at a time and settle in front. The older cards scale down, turn slightly and remain visibly behind the new one. Turning on reduced motion shows all four as a regular reading grid.</p>
+ <p class="links"><a href="./README.md">Component guide</a><a href="../../">Project home</a></p>
+</section></main><footer class="foot">FOLIODEPTH UI · ORIGINAL STILL LIFE STUDIES</footer></html>
