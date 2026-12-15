@@ -1,0 +1,17 @@
+{
+  "name": "@brajesh31-dev/scroll-card-stack",
+  "version": "1.0.0",
+  "description": "Sticky, reversible scroll choreography for overlapping image cards. A standalone Web Component from FolioDepth UI.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": ["./index.js"],
+  "exports": {
+    ".": {"types":"./index.d.ts","import":"./index.js","default":"./index.js"},
+    "./package.json":"./package.json"
+  },
+  "files": ["index.js","index.d.ts","README.md","LICENSE"],
+  "publishConfig": {"registry":"https://npm.pkg.github.com"},
+  "repository": {"type":"git","url":"git+https://github.com/brajesh31-dev/foliodepth-ui.git","directory":"components/scroll-card-stack"},
+  "keywords": ["web-components","scroll","scroll-linked-animation","stacked-cards","accessible","reduced-motion"]
+}
