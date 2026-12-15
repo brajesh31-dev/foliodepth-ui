@@ -10,7 +10,17 @@ without using their code or artwork.
 
 | Component | Pattern | Try it |
 | --- | --- | --- |
-| [Scroll Card Stack](components/scroll-card-stack/README.md) | Scroll-linked overlapping editorial cards | [Demo](components/scroll-card-stack/demo.html) |
+| [Scroll Card Stack](components/scroll-card-stack/README.md) | Scroll-linked editorial cards, independently built from one Framer reference | [Demo](https://brajesh31-dev.github.io/foliodepth-ui/components/scroll-card-stack/demo.html) |
+| [Aperture Compare](components/aperture-compare/README.md) | Original direct-manipulation image comparison | [Demo](https://brajesh31-dev.github.io/foliodepth-ui/components/aperture-compare/demo.html) |
+| [Print Fan](components/print-fan/README.md) | Original drag, flick and select deck | [Demo](https://brajesh31-dev.github.io/foliodepth-ui/components/print-fan/demo.html) |
+
+## Use as a repository template
+
+Choose [Use this template](https://github.com/brajesh31-dev/foliodepth-ui/generate)
+for a fresh copy, or download the separately versioned template snapshot.
+Follow [the template guide](TEMPLATE.md) to run the demos, add a component and
+set your own publishing scope. Only Scroll Card Stack studied a Framer example;
+the two companion interactions are original FolioDepth components.
 
 ## Layout
 
