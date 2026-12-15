@@ -19,6 +19,7 @@ jobs:
       - run: npm test
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run test:browser
+      - run: node scripts/companions-browser.mjs
       - run: npm audit --audit-level=high
       - run: npm run build
-      - run: cd components/scroll-card-stack && npm pack --dry-run
+      - run: for c in scroll-card-stack aperture-compare print-fan; do npm pack --dry-run "./components/$c"; done
