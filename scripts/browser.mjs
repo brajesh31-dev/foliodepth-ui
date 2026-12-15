@@ -26,6 +26,7 @@ try{
  await page.locator('fd-scroll-card-stack').evaluate(x=>x.showCard(3));
  await page.waitForFunction(()=>document.querySelector('fd-scroll-card-stack').activeIndex===3);
  const atEnd=await pos(3);assert(atEnd.opacity>.95,'last card enters');
+ assert.equal(await page.locator('[slot=heading]').evaluate(e=>getComputedStyle(e).opacity),'1','background heading stays visible');
  assert((await pos(0)).top<atEnd.top,'older card rests above the newest');
  await page.getByRole('button',{name:'Show card 2'}).focus();
  await page.getByRole('button',{name:'Show card 2'}).press('Enter');
