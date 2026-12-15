@@ -1,0 +1,13 @@
+{
+  "name":"@brajesh31-dev/print-fan",
+  "version":"1.0.0",
+  "description":"A direct-manipulation fanned print selector from FolioDepth UI.",
+  "type":"module",
+  "license":"MIT",
+  "author":"Brajesh Kumar",
+  "sideEffects":["./index.js"],
+  "exports":{".":{"types":"./index.d.ts","import":"./index.js","default":"./index.js"}},
+  "files":["index.js","index.d.ts","README.md","LICENSE"],
+  "publishConfig":{"registry":"https://npm.pkg.github.com"},
+  "repository":{"type":"git","url":"git+https://github.com/brajesh31-dev/foliodepth-ui.git","directory":"components/print-fan"}
+}
