@@ -19,12 +19,12 @@ const sheets=`
 .title{position:absolute;text-align:center;inline-size:100%;z-index:0;inset-inline:0;font:italic 400 clamp(48px,9.5vw,157px)/.88 Georgia,serif;letter-spacing:-.07em;pointer-events:none;transform:translate3d(0,var(--sstack-heading-y,0px),0);opacity:var(--sstack-heading-opacity,1);text-wrap:balance;padding-inline:.08em}
 .cards{position:relative;width:min(var(--sstack-width,390px),82cqw);aspect-ratio:var(--sstack-card-ratio,3/4);max-height:calc(100svh - 110px);z-index:1}
 .stage{container-type:inline-size}
-::slotted(*){position:absolute;inset:0;overflow:hidden;border-radius:var(--sstack-radius,20px);width:100%;height:100%;margin:0;transform-origin:50% 58%;box-shadow:0 20px 70px #0007,0 0 0 1px #ecf3df30;transform:translate3d(var(--sstack-x,0px),var(--sstack-y,68vh),0) rotate(var(--sstack-angle,0deg)) scale(var(--sstack-scale,1));opacity:var(--sstack-opacity,0);z-index:var(--sstack-z,1);pointer-events:none}
-::slotted([data-sstack-front]){pointer-events:auto}
+.cards slot::slotted(*){position:absolute;inset:0;overflow:hidden;border-radius:var(--sstack-radius,20px);width:100%;height:100%;margin:0;transform-origin:50% 58%;box-shadow:0 20px 70px #0007,0 0 0 1px #ecf3df30;transform:translate3d(var(--sstack-x,0px),var(--sstack-y,68vh),0) rotate(var(--sstack-angle,0deg)) scale(var(--sstack-scale,1));opacity:var(--sstack-opacity,0);z-index:var(--sstack-z,1);pointer-events:none}
+.cards slot::slotted([data-sstack-front]){pointer-events:auto}
 :host(:not([data-active])) .stage,.static .stage{position:relative;height:auto;min-height:0;padding:36px 16px;overflow:visible;gap:24px}
 :host(:not([data-active])) .title,.static .title{position:static;opacity:1;transform:none;font-size:clamp(38px,7vw,86px)}
 :host(:not([data-active])) .cards,.static .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:20px;aspect-ratio:auto;width:min(1090px,100%);max-height:none}
-:host(:not([data-active])) ::slotted(*),.static ::slotted(*){position:relative;inset:auto;aspect-ratio:var(--sstack-card-ratio,3/4);height:auto;transform:none;opacity:1;pointer-events:auto}
+:host(:not([data-active])) .cards slot::slotted(*),.static .cards slot::slotted(*){position:relative;inset:auto;aspect-ratio:var(--sstack-card-ratio,3/4);height:auto;transform:none;opacity:1;pointer-events:auto}
 :host(:not([controls])) .controls,.static .controls,:host(:not([data-active])) .controls{display:none}
 .controls{position:absolute;inset:auto 0 max(18px,env(safe-area-inset-bottom));z-index:2;display:flex;justify-content:center;gap:8px;align-items:center;pointer-events:none}
 .controls button{pointer-events:auto;display:grid;place-content:center;min-width:38px;min-height:36px;padding:0 8px;border:1px solid #d7ead455;border-radius:100px;background:var(--sstack-bg,#111913);color:var(--sstack-text,#f1ebd7);font:650 10px monospace;cursor:pointer}
@@ -32,7 +32,7 @@ const sheets=`
 .controls button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(max-width:550px){.stage{min-height:345px}.title{font-size:clamp(43px,14.4vw,81px)}.cards{width:min(var(--sstack-width,390px),75cqw);max-height:calc(100svh - 140px)}.controls{inset-block-end:max(18px,env(safe-area-inset-bottom));gap:6px}}
 @media(max-height:430px){.stage{min-height:0}.cards{width:39cqw;max-height:calc(100svh - 45px)}.controls{justify-content:end;padding-right:10px;inset-block-end:8px}}
-@media(prefers-reduced-motion:reduce){*,::slotted(*){scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,.cards slot::slotted(*){scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 `;
 const Base=globalThis.HTMLElement??class {};
 export class ScrollCardStack extends Base {
