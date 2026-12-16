@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof Loupe: Interactive Image Magnifier | FolioDepth UI</title>
+<meta name="description" content="Inspect the details in a print with an independent image loupe. Move it with your pointer, touch or keyboard, then pin a detail at 2×, 3× or 4×.">
+<link rel="stylesheet" href="../../study.css">
+<script type="module" src="./index.js"></script>
+<style>
+.loupe-study{max-width:950px}.layout{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:22px;align-items:start}.provenance{border-top:1px solid #b3a17980;padding-top:14px;line-height:1.55}.provenance p{margin:0 0 14px}.provenance h2{font:italic 32px/1.04 Georgia,serif;margin:0 0 12px}.spec{font:600 .72rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.095em;color:#cbb581}.layout img{aspect-ratio:540/720}.surface-note{color:#e6ddc9}@media(max-width:740px){.layout{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="study loupe-study">
+<header class="bar"><a href="../../">FOLIODEPTH UI</a><span>STUDY 04 / PRINT INSPECTION</span></header>
+<section class="intro"><div><p class="label">DARKROOM TOOLS</p><h1>Proof Loupe.</h1></div><p>Inspect the linen grain, brass teeth, and edges of the type without losing your place on the print.</p></section>
+<div class="layout">
+<fd-proof-loupe label="Inspect the workshop print">
+<img src="../scroll-card-stack/demo-assets/tools.jpg" width="540" height="720" alt="Brass scissors, a red spool and engraved workshop tools arranged on a print">
+</fd-proof-loupe>
+<aside class="provenance"><p class="spec">PLATE 04 / CUT AND MEASURE</p><h2>Check the fine print.</h2><p class="surface-note">Move the loupe directly on the print. Release or tap to pin the spot. The contact point stays put when you change the magnification.</p><p class="surface-note">With the print focused, use arrow keys for fine moves or hold Shift for larger steps. Enter pins or unpins, and Escape backs out.</p><p class="spec">First-party still life · Brajesh Kumar</p></aside>
+</div>
+</main>
+</body>
+</html>
