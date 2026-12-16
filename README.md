@@ -29,7 +29,7 @@ These are separate controls, not interchangeable gallery skins. Use a simple lis
 
 ## Install and integrate
 
-Choose a single component and import it once. Packages are published to [GitHub Packages](https://github.com/brajesh31-dev/foliodepth-ui/packages); no public npmjs.com publication is assumed. Configure your own scoped registry and GitHub credentials according to your organization's policy. Do not put a token in committed files or client JavaScript.
+Each [gallery card](https://brajesh31-dev.github.io/foliodepth-ui/) shows its install command and download options. Choose a single component and import it once. Packages are published to [GitHub Packages](https://github.com/brajesh31-dev/foliodepth-ui/packages); no public npmjs.com publication is assumed. Configure your own scoped registry and GitHub credentials according to your organization's policy. Do not put a token in committed files or client JavaScript.
 
 ```ini
 @brajesh31-dev:registry=https://npm.pkg.github.com
@@ -93,4 +93,4 @@ For a behavior report, include the component version, browser, device or viewpor
 
 ## License and provenance
 
-Original FolioDepth code is distributed under the [MIT License](LICENSE). The bundled demonstration still lifes are original to FolioDepth. Scroll Card Stack is the only component developed after observing a Framer Marketplace interaction; no Marketplace source or artwork ships with it. Aperture Compare and Print Fan are original companion designs.
+Original FolioDepth code is distributed under the [MIT License](LICENSE). The gallery uses first-party demonstration artwork; package archives contain the runtime, types, and component-specific documentation.
