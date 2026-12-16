@@ -23,6 +23,7 @@ node scripts/proof-loupe-browser.mjs
 node scripts/crop-frame-browser.mjs
 node scripts/contact-sheet-browser.mjs
 node scripts/plate-alignment-browser.mjs
+node scripts/folio-markup-browser.mjs
 node scripts/install-cards-browser.mjs
 npm run build
 ```
@@ -40,6 +41,7 @@ The browser scripts normally launch separate local servers. Pass `FOLIODEPTH_URL
 | Crop Frame | Pointer and keyboard update normalized geometry. | A square preset must remain square in physical image pixels. |
 | Contact Sheet Sorter | Drop or move buttons change the order of stable print IDs. | Preview and cancellation must not emit a commit; focus follows an actual move. |
 | Plate Alignment Grid | Drag a layer and refine its offsets with keyboard or rotation controls. | Escape must roll back the preview, and opacity changes must not alter committed offsets. |
+| Folio Markup Pins | Place or move an annotation anchored to the image, edit its text, or remove it. | A cancelled drag must not commit or emit; resizing must keep pins on the same artwork coordinates. |
 | Gallery installation | Copy registry commands or use direct downloads. | Commands must point to the promised registry, and narrow layouts must not scroll sideways. |
 
 When adding input, check mouse and real touch where supported, then test an equivalent action without dragging. Trigger cancellation mid-gesture and verify the committed value, event count, and focus after the interaction. In reduced motion, verify that the control still communicates its result without requiring a decorative transition. For a visual change, check image loading and legibility at both desktop and narrow widths.
