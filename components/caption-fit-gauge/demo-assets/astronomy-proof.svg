@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410">
+<title>Celestial field proof: measured rings beneath a copper-rimmed crescent</title>
+<defs><pattern id="fibers" width="33" height="21" patternUnits="userSpaceOnUse"><path d="M2 13h11m7-8h7m0 13h3" stroke="#a18061" stroke-width=".6" opacity=".3"/></pattern></defs>
+<path d="M0 0h760v410H0z" fill="#ead8b9"/><path d="M0 0h760v410H0z" fill="url(#fibers)"/>
+<path d="M19 17h722v376H19z" fill="#f5e7c9" stroke="#b39a78"/>
+<path d="M40 61h680m-680 286h680" stroke="#b19377"/>
+<text x="42" y="47" fill="#614b37" font-family="monospace" font-size="12" letter-spacing="1.8">NIGHT ALMANAC / SEPARATION PROOF</text>
+<text x="716" y="47" text-anchor="end" fill="#614b37" font-family="monospace" font-size="12" letter-spacing="1">ATLAS IV</text>
+<g fill="none" stroke="#606682" stroke-opacity=".68">
+ <ellipse cx="378" cy="204" rx="260" ry="112" transform="rotate(-13 378 204)"/>
+ <ellipse cx="378" cy="204" rx="228" ry="89" transform="rotate(-13 378 204)"/>
+ <ellipse cx="378" cy="204" rx="187" ry="69" transform="rotate(-13 378 204)"/>
+ <path d="M114 203h528m-264-128v251" stroke-dasharray="2 7"/>
+ <path d="M178 258l95-112 72 21 72 96 79-93 88-35" stroke-dasharray="3 4"/>
+</g>
+<path d="M389 112c-53 10-84 62-75 108 10 52 61 83 109 67 15-5 25-13 35-25-31 14-65 8-91-16-42-38-39-100 22-134Z" fill="#354969" stroke="#ac6551" stroke-width="2.8"/>
+<path d="M373 122c-34 18-47 63-33 100 12 32 40 54 68 55m-43-143c-28 21-34 62-20 95m60 47-25-12" fill="none" stroke="#b0a0a4" stroke-width=".8"/>
+<g fill="#7c4f44"><circle cx="178" cy="258" r="3.6"/><circle cx="273" cy="146" r="3.5"/><circle cx="345" cy="167" r="3.1"/><circle cx="417" cy="263" r="3.2"/><circle cx="496" cy="170" r="3.5"/><circle cx="584" cy="135" r="3.7"/></g>
+<g fill="#8d715b" font-family="monospace" font-size="11"><text x="65" y="376">FIG. 14  /  OBSERVATION FIELD</text><text x="698" y="376" text-anchor="end">COPPER · INDIGO</text></g>
+</svg>
