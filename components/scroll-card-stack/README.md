@@ -10,11 +10,7 @@ same positions, not a separate animation.
 
 Open the [demo](demo.html) over a static server. All four objects in the
 demo scenes are original 3D still lifes rendered for this project; the
-image files and the Blender source aren't included in the package. The
-behavior was independently built after observing the public
-[Scroll Card Stack demo](https://scroll-cards.framer.website/), listed on
-[Framer Marketplace](https://www.framer.com/marketplace/components/scroll-card-stack/).
-No Framer source code, illustration or photograph is used.
+image files and the Blender source aren't included in the package.
 
 ## Add the component
 
@@ -87,5 +83,4 @@ observer and scroll listener are released when the element disconnects.
 
 The independently written component code is MIT; see [LICENSE](LICENSE).
 The demo's content and images are first-party examples, outside the npm
-archive. Installing the package does not provide a Framer Marketplace asset
-or a license to use its creator's work.
+archive.
