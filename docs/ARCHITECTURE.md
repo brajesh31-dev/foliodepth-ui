@@ -51,6 +51,8 @@ Provisional state tells the user what will happen if they finish a gesture. Comm
 
 | Contact Sheet Sorter | A captured drag previews a destination, then emits an ordered array of stable IDs on commit. Earlier/later buttons and keyboard moves use the same order update. | Consumers can persist the order without coupling storage to pointer movement or DOM positions. |
 
+| Plate Alignment Grid | Move and rotate a transparent ink layer relative to an unchanged reference; report units in plate-relative percentages and physical degrees. | A two-layer registration needs the adjustment saved without baking it into either image. |
+
 Each contract needs a browser regression test for the committed outcome, not just a screenshot of the pose. Test interruption and cancellation as well as the happy path. Reduced motion keeps the same useful endpoints and removes nonessential movement.
 
 ## Artwork and presentation
