@@ -49,6 +49,8 @@ snapshot is versioned separately from individual component packages.
 
 ## Verify a starter archive
 
+The [verified ten-component starter v1.1.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/template-v1.1.0) includes a ZIP and SHA-256 checksum.
+
 The [GitHub Releases page](https://github.com/brajesh31-dev/foliodepth-ui/releases) distinguishes starter ZIPs from independent component tarballs. A starter starts with the full gallery, while a component archive is meant to be installed into an existing project. The older template tag remains available if you need exactly the original starter.
 
 1. Download the starter ZIP and its `SHA256SUMS.txt` from the same tagged release. Verify the checksum from that directory with `sha256sum -c SHA256SUMS.txt` or compare the published hex digest with your operating system’s SHA-256 tool.
