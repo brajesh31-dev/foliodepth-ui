@@ -9,6 +9,7 @@ on:
         options:
           - aperture-compare
           - print-fan
+          - proof-loupe
           - template
       verified_sha:
         description: Exact main SHA with passing hosted gates and matching Pages
@@ -59,6 +60,7 @@ jobs:
           case "$KIND" in
             aperture-compare) title="Aperture Compare";;
             print-fan) title="Print Fan";;
+            proof-loupe) title="Proof Loupe";;
             template) title="FolioDepth UI Starter Template";;
             *) exit 1;;
           esac
@@ -84,6 +86,7 @@ jobs:
               zipinfo -1 "artifacts/$file" | grep -Fx foliodepth-ui/components/scroll-card-stack/index.js
               zipinfo -1 "artifacts/$file" | grep -Fx foliodepth-ui/components/aperture-compare/index.js
               zipinfo -1 "artifacts/$file" | grep -Fx foliodepth-ui/components/print-fan/index.js
+              zipinfo -1 "artifacts/$file" | grep -Fx foliodepth-ui/components/proof-loupe/index.js
             else
               npm pack "./components/$KIND" --pack-destination artifacts
             fi
