@@ -49,6 +49,8 @@ Provisional state tells the user what will happen if they finish a gesture. Comm
 | Proof Loupe | A captured movement previews a magnified crop; release pins the exact point and cancellation restores the committed position. | An inspector needs to revisit a detail while retaining the wider print context. |
 | Crop Frame | Captured movement translates or resizes a normalized rectangle; cancellation restores the committed rectangle and presets account for image proportions. | The consumer can store a crop without transforming or uploading the source. |
 
+| Contact Sheet Sorter | A captured drag previews a destination, then emits an ordered array of stable IDs on commit. Earlier/later buttons and keyboard moves use the same order update. | Consumers can persist the order without coupling storage to pointer movement or DOM positions. |
+
 Each contract needs a browser regression test for the committed outcome, not just a screenshot of the pose. Test interruption and cancellation as well as the happy path. Reduced motion keeps the same useful endpoints and removes nonessential movement.
 
 ## Artwork and presentation
