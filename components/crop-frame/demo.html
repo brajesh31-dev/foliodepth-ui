@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crop Frame: Accessible Image Composition Tool | FolioDepth UI</title>
+<meta name="description" content="Frame an editorial image with drag-to-move, a resize handle, ratio presets, and a complete keyboard alternative. Inspect the normalized crop rectangle.">
+<meta name="author" content="Brajesh Kumar (brajesh31 / brajesh31-dev)">
+<link rel="canonical" href="https://brajesh31-dev.github.io/foliodepth-ui/components/crop-frame/demo.html">
+<meta property="og:title" content="Crop Frame | FolioDepth UI">
+<meta property="og:description" content="Set a crop directly on an image and read out precise normalized coordinates.">
+<meta property="og:url" content="https://brajesh31-dev.github.io/foliodepth-ui/components/crop-frame/demo.html">
+<meta property="og:image" content="https://brajesh31-dev.github.io/foliodepth-ui/components/scroll-card-stack/demo-assets/binding.jpg">
+<meta property="og:image:alt" content="Hand-bound books and a sealed envelope in an original editorial still life">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../study.css">
+<script type="module" src="./index.js"></script>
+<style>
+.plate{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:start}
+.plate fd-crop-frame{max-width:32rem}.register{border-top:1px solid #ad9872;padding-top:13px;min-width:0;color:#eee1c7}.register h2{font:italic 34px/1 Georgia,serif;color:#f7eed8;margin:0 0 10px}.register p{line-height:1.52;max-width:34ch}.register pre{font-size:.85rem;line-height:1.55;background:#161d17;border:1px solid #ad98726e;border-radius:4px;white-space:pre-wrap;padding:12px}.register .folio{font:650 10px monospace;letter-spacing:.15em;color:#e7c487}.plate img{aspect-ratio:540/720}@media(max-width:725px){.plate{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+</head>
+<body>
+<main class="study">
+<header class="bar"><a href="../../">FOLIODEPTH UI</a><span>STUDY 05 / EDITORIAL CROP</span><a href="./README.md">API guide ↗</a></header>
+<section class="intro"><div><p class="label">COMPOSITION DESK</p><h1>Crop Frame.</h1></div><p>Give the sealed envelope a whole plate or crop down to the wax and paper. See the frame’s exact coordinates without changing the image.</p></section>
+<div class="plate">
+<fd-crop-frame label="Crop the hand-bound books and sealed envelope">
+<img src="../scroll-card-stack/demo-assets/binding.jpg" width="540" height="720" alt="A sealed cream envelope on hand-bound books">
+</fd-crop-frame>
+<aside class="register"><p class="folio">PLATE 05 / FINAL BINDING</p><h2>Crop coordinates</h2><p>Move the frame from its center or drag the bottom-right handle. Use a preset to fit the frame for a portrait, landscape, or square layout.</p><pre id="crop-coordinates" aria-label="Normalized crop coordinates"></pre><p>Coordinates are fractions of the original image. This preview does not upload, edit, or export the image pixels.</p></aside>
+</div>
+</main>
+<script type="module">
+await customElements.whenDefined('fd-crop-frame');
+const crop=document.querySelector('fd-crop-frame'), result=document.getElementById('crop-coordinates');
+function present(){result.textContent=JSON.stringify(Object.fromEntries(Object.entries(crop.value).map(([key,n])=>[key,Number(n.toFixed(3))])),null,2);}
+crop.addEventListener('cropframechange',present);
+present();
+</script>
+</body>
+</html>
