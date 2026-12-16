@@ -38,3 +38,9 @@ Keep its module, declared types, tests, docs and version in an independent
 folder under `components/`. Add it to the gallery, not to another repo.
 Use one version tag and one package artifact per control. The template
 snapshot is versioned separately from individual component packages.
+
+## Community and search setup for a fork or template copy
+
+Enable GitHub Discussions for your repository if you intend to answer installation questions or collect usage feedback. Publish one project-specific welcome announcement, link the working gallery and issue forms, and verify its public URL. Keep private vulnerability reports out of public discussion categories.
+
+Update the repository description, website and topics to describe the actual project; use your own author handle rather than inheriting FolioDepth's. In the HTML pages, replace the original canonical URLs, social metadata, visible author credit and JSON-LD identity. Update `sitemap.xml` with the new public base and only the HTML routes you actually serve. Run the site build, then check that the published sitemap, canonical URLs and preview images all resolve on the new public domain. Never leave the example sitemap pointing to FolioDepth after deploying an independently branded site.
