@@ -20,6 +20,7 @@ These changes may be visible on Pages before they are included in a package or t
 | Crop Frame | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/crop-frame-v1.0.0) | Move and resize a crop, fit an aspect ratio, and retain the original image data. |
 | Contact Sheet Sorter | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/contact-sheet-sorter-v1.0.0) | Rearrange identified prints and expose the committed order rather than transient previews. |
 | Plate Alignment Grid | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/plate-alignment-grid-v1.0.0) | Move and rotate a transparent ink layer, read its committed offsets, and cancel a provisional registration. |
+| Folio Markup Pins | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/folio-markup-pins-v1.0.0) | Place, rename, move and remove stable proof annotations; cancel a preview without saving it. |
 
 ## Tagged template
 
