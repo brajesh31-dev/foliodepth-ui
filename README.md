@@ -21,12 +21,12 @@
 | Component | Use it when | Preview |
 | --- | --- | --- |
 | [Scroll Card Stack](components/scroll-card-stack/README.md) | You want a reading sequence where the next article rises into a stack as the reader scrolls. | [Scroll the field collection](https://brajesh31-dev.github.io/foliodepth-ui/components/scroll-card-stack/demo.html) |
-| [Aperture Compare](components/aperture-compare/README.md) | Two registered images need to be compared on the same surface instead of side by side. | [Drag across the vessel proof](https://brajesh31-dev.github.io/foliodepth-ui/components/aperture-compare/demo.html) |
+| [Aperture Compare](components/aperture-compare/README.md) | Two registered images need to be compared on the same surface instead of side by side. | [Drag across the maple proof](https://brajesh31-dev.github.io/foliodepth-ui/components/aperture-compare/demo.html) |
 | [Print Fan](components/print-fan/README.md) | A small deck of prints needs direct selection and room for each image to read. | [Grab and turn the contact prints](https://brajesh31-dev.github.io/foliodepth-ui/components/print-fan/demo.html) |
 
 These are separate controls, not interchangeable gallery skins. Use a simple list where people need to scan many items, a regular side-by-side layout where the images have different proportions, and a plain bookend-free reading layout when motion does not serve the story.
-| [Proof Loupe](components/proof-loupe/README.md) | A fixed detail needs closer inspection without taking over the entire page. | [Inspect the workshop print](https://brajesh31-dev.github.io/foliodepth-ui/components/proof-loupe/demo.html) |
-| [Crop Frame](components/crop-frame/README.md) | An image needs a precise editorial crop without editing its pixels. | [Compose the final binding shot](https://brajesh31-dev.github.io/foliodepth-ui/components/crop-frame/demo.html) |
+| [Proof Loupe](components/proof-loupe/README.md) | A fixed detail needs closer inspection without taking over the entire page. | [Inspect the fern engraving](https://brajesh31-dev.github.io/foliodepth-ui/components/proof-loupe/demo.html) |
+| [Crop Frame](components/crop-frame/README.md) | An image needs a precise editorial crop without editing its pixels. | [Frame the poppy still life](https://brajesh31-dev.github.io/foliodepth-ui/components/crop-frame/demo.html) |
 | [Contact Sheet Sorter](components/contact-sheet-sorter/README.md) | A photographer needs to rearrange a small sequence without dragging being the only option. | [Try the editing table](https://brajesh31-dev.github.io/foliodepth-ui/components/contact-sheet-sorter/demo.html) |
 
 ## Install and integrate
