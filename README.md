@@ -38,6 +38,7 @@ FolioDepth is for editorial tools, portfolios, and visual archives. A scroll-dri
 | [Proof Loupe](components/proof-loupe/README.md) | Inspect an exact spot at 2×, 3×, or 4× without losing your place in the whole image. | [Examine the fern engraving ↗](https://brajesh31-dev.github.io/foliodepth-ui/components/proof-loupe/demo.html) |
 | [Crop Frame](components/crop-frame/README.md) | Compose a bounded crop, resize from a corner, or fit a precise aspect ratio while retaining the source pixels. | [Frame the poppy still life ↗](https://brajesh31-dev.github.io/foliodepth-ui/components/crop-frame/demo.html) |
 | [Contact Sheet Sorter](components/contact-sheet-sorter/README.md) | Rearrange a set of prints with stable IDs and get one committed order, not a stream of hover updates. | [Sequence the contact sheet ↗](https://brajesh31-dev.github.io/foliodepth-ui/components/contact-sheet-sorter/demo.html) |
+| [Plate Alignment Grid](components/plate-alignment-grid/README.md) | Translate and rotate a transparent ink plate over a fixed reference, then save the exact registration. | [Align two ink passes ↗](https://brajesh31-dev.github.io/foliodepth-ui/components/plate-alignment-grid/demo.html) · [Standalone JS](https://brajesh31-dev.github.io/foliodepth-ui/components/plate-alignment-grid/index.js) |
 
 Use a plain list when readers need to scan a long collection, or a side-by-side layout when two prints cannot share the same crop. These controls work best when the gesture serves the task.
 
@@ -93,6 +94,7 @@ This component reveals existing images; it does not color-correct, crop, or uplo
 | Proof Loupe | Use arrow keys to move the lens; Enter or Space toggles the pin and Escape cancels or unpins. |
 | Crop Frame | Tab to the move or resize handle and use arrow keys; add Shift for larger steps. |
 | Contact Sheet Sorter | Use Earlier/Later buttons, Left/Right on a focused print, or Home/End to move to either end. |
+| Plate Alignment Grid | Use directional or rotation buttons, arrows for fine movement, or Alt + Left/Right for rotation. Escape cancels a drag. |
 
 Motion explains where the state is going; it does not replace a usable control. With reduced motion enabled, the controls preserve functionality while limiting nonessential transitions. Check the [accessibility guide](docs/ACCESSIBILITY.md) for component-specific details, including how a cancelled gesture behaves and where touch scrolling can begin.
 
