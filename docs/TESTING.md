@@ -25,6 +25,7 @@ node scripts/contact-sheet-browser.mjs
 node scripts/plate-alignment-browser.mjs
 node scripts/folio-markup-browser.mjs
 node scripts/booklet-imposition-browser.mjs
+node scripts/caption-fit-browser.mjs
 node scripts/install-cards-browser.mjs
 npm run build
 ```
@@ -44,6 +45,7 @@ The browser scripts normally launch separate local servers. Pass `FOLIODEPTH_URL
 | Plate Alignment Grid | Drag a layer and refine its offsets with keyboard or rotation controls. | Escape must roll back the preview, and opacity changes must not alter committed offsets. |
 | Folio Markup Pins | Place or move an annotation anchored to the image, edit its text, or remove it. | A cancelled drag must not commit or emit; resizing must keep pins on the same artwork coordinates. |
 | Booklet Imposition | Inspect both sides of sheets, then check the order as a reader sees it. | Every numbered page should appear on exactly one sheet side; padding remains visibly blank. |
+| Caption Fit Gauge | Resize a real caption column, measure wrapping, and compare it to a line budget. | Preview must not commit the width; long and multiline text must be measured rather than clipped. |
 | Gallery installation | Copy registry commands or use direct downloads. | Commands must point to the promised registry, and narrow layouts must not scroll sideways. |
 
 When adding input, check mouse and real touch where supported, then test an equivalent action without dragging. Trigger cancellation mid-gesture and verify the committed value, event count, and focus after the interaction. In reduced motion, verify that the control still communicates its result without requiring a decorative transition. For a visual change, check image loading and legibility at both desktop and narrow widths.
