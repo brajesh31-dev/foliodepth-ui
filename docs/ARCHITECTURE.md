@@ -57,6 +57,8 @@ Each contract needs a browser regression test for the committed outcome, not jus
 
 The visual direction is a print room: distinct paper stocks, dark ink, and workshop still lifes. Use strong type hierarchy to separate captions from controls. Let shadows distinguish surfaces and depth. A divider, focus outline, handle, or card edge must still read without the artwork behind it. Use original assets and retain source and licensing information. Avoid solving unrelated use cases with recolored versions of the same gesture.
 
+Store each control’s demo and preview artwork in its own `demo-assets/` folder. The gallery verifies that the image bytes differ between component cards, not just their filenames. An aligned proof may deliberately reuse one photograph across its own before/after layers to isolate a treatment change. Demo artwork stays out of runtime packages.
+
 ## Verification and distribution
 
 Local Node tests exercise the component contracts. Browser checks exercise real inputs against the isolated demo and gallery. Test Chromium with a mobile-sized viewport, keyboard, cancellation, and reduced motion; document any browser or input mode that has not yet been checked. A local pass is not a deployment pass.
