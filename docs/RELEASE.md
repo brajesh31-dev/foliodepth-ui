@@ -26,7 +26,7 @@ The workflow publishes to the scoped GitHub Packages registry and attaches the c
 
 ## Publish a template snapshot
 
-Use a new template version only when the intended component set and documentation are complete. The template must include sources, setup instructions, operational workflows, and the demos advertised in that version. Extract it into a fresh directory and run the full basic setup; confirm it does not include `.git`, `node_modules`, generated credentials, or private fixtures. Verify that GitHub’s repository template feature still works. A template release does not publish any new npm package.
+Use a new template version only when the intended component set and documentation are complete. The template must include sources, setup instructions, operational workflows, and the demos advertised in that version. Extract it into a fresh directory and run the full basic setup; confirm it does not include `.git`, `node_modules`, generated credentials, or private fixtures. Verify that GitHub’s repository template feature still works. A template release does not publish any new npm package. The release workflow checks the manifest for every independent component and runs a clean install, Node tests, and build from an extracted copy before it uploads the archive. The [template setup guide](../TEMPLATE.md#verify-a-starter-archive) describes how to repeat the checks.
 
 ## Verify after publication
 
