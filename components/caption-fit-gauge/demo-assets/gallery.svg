@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="720" viewBox="0 0 540 720">
+<title>Astronomy proof above a ruled typesetting caption with a red edge guide</title>
+<defs><pattern id="lines" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M6 9h10m3 12h8" stroke="#947e73" stroke-width=".55" opacity=".22"/></pattern></defs>
+<path d="M0 0h540v720H0z" fill="#dcd0c7"/><path d="M0 0h540v720H0z" fill="url(#lines)"/>
+<g transform="translate(63 84) rotate(-8 200 265)">
+ <rect x="10" y="14" width="397" height="541" fill="#69564e" opacity=".19"/>
+ <rect width="397" height="541" fill="#f6e9d1" stroke="#9d8071"/>
+ <path d="M19 53h359m-359 274h359" stroke="#b89577"/>
+ <text x="22" y="33" fill="#70594f" font-family="monospace" font-size="12" letter-spacing="1.4">NIGHT ALMANAC · ATLAS IV</text>
+ <path d="M215 98c-66 6-112 66-98 126 14 60 73 98 126 77 19-7 32-17 43-33-38 14-73 3-101-22-42-39-44-107 30-148Z" fill="#414c70" stroke="#a75d4e" stroke-width="2.8"/>
+ <g fill="none" stroke="#787f9b" opacity=".88"><ellipse cx="198" cy="196" rx="157" ry="61" transform="rotate(-16 198 196)"/><ellipse cx="198" cy="196" rx="139" ry="43" transform="rotate(-16 198 196)"/><path d="M60 211h273m-135-117v193" stroke-dasharray="3 6"/></g>
+ <path d="M19 359h359m-359 36h359m-359 36h359m-359 36h359m-359 36h359" stroke="#c4ad92" opacity=".65"/>
+ <path d="M22 372h209m-209 14h196m-196 26h220m-220 14h182m-182 23h212m-212 14h133" stroke="#55493f" opacity=".58" stroke-width="2.8"/>
+ <path d="M269 352v160" stroke="#a34028" stroke-width="2"/><path d="M264 357h10v34h-10z" fill="#a34028" stroke="#c99975"/>
+ <path d="M290 374h26m-5-4 5 4-5 4m-16-8-5 4 5 4" fill="none" stroke="#a34028" stroke-width="1.2"/>
+ <text x="280" y="448" fill="#884733" font-size="11" font-family="monospace" letter-spacing="1">FIT / 65%</text>
+</g>
+<path d="M471 484l10 6-81 162-20 13 7-25z" fill="#765749" stroke="#624234"/><path d="m380 665 7-25 13 12z" fill="#d8b080"/>
+</svg>
