@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 
 const port = Number(process.env.FOLIODEPTH_INSTALL_PORT ?? 4392);
 const base = process.env.FOLIODEPTH_URL ?? `http://127.0.0.1:${port}/`;
@@ -18,6 +19,15 @@ try {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, permissions: ['clipboard-read', 'clipboard-write'] });
   const page = await context.newPage();
   await page.goto(base);
+  const photos = await page.locator('.card figure img').evaluateAll(images => images.map(i => ({url:i.src,alt:i.alt})));
+  assert.equal(photos.length, await page.locator('.card').count(), 'Each component needs its own gallery illustration');
+  const hashes = await Promise.all(photos.map(async ({url,alt}) => {
+    assert(alt.trim(), 'Each gallery image needs useful alternative text');
+    const response = await fetch(url);
+    assert(response.ok && response.headers.get('content-type')?.startsWith('image/'), `Broken image: ${url}`);
+    return createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex');
+  }));
+  assert.equal(new Set(hashes).size, photos.length, 'Gallery artwork cannot be reused between components');
   const commands = await page.locator('.card button[data-copy]').evaluateAll(buttons => buttons.map(b => b.dataset.copy));
   assert(commands.length >= 4, 'Every component should have an install command');
   for (const card of await page.locator('.card').all()) {
