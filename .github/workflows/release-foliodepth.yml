@@ -94,12 +94,17 @@ jobs:
           else
             if [[ "$KIND" == template ]]; then
               git archive --format=zip --prefix=foliodepth-ui/ -o "artifacts/$file" "$VERIFIED_SHA"
-              zipinfo -1 "artifacts/$file" | grep -Fx foliodepth-ui/TEMPLATE.md
-              zipinfo -1 "artifacts/$file" | grep -Fx foliodepth-ui/components/scroll-card-stack/index.js
-              zipinfo -1 "artifacts/$file" | grep -Fx foliodepth-ui/components/aperture-compare/index.js
-              zipinfo -1 "artifacts/$file" | grep -Fx foliodepth-ui/components/print-fan/index.js
-              zipinfo -1 "artifacts/$file" | grep -Fx foliodepth-ui/components/proof-loupe/index.js
-              zipinfo -1 "artifacts/$file" | grep -Fx foliodepth-ui/components/crop-frame/index.js
+              zipinfo -1 "artifacts/$file" > artifacts/template-paths.txt
+              node scripts/template-manifest.mjs artifacts/template-paths.txt
+              unpacked="$(mktemp -d)"
+              unzip -q "artifacts/$file" -d "$unpacked"
+              (
+                cd "$unpacked/foliodepth-ui"
+                npm ci --ignore-scripts --no-audit --no-fund
+                npm test
+                npm run build
+              )
+              rm -f artifacts/template-paths.txt
             else
               npm pack "./components/$KIND" --pack-destination artifacts
             fi
