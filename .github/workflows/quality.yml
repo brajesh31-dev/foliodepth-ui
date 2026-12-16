@@ -25,7 +25,8 @@ jobs:
       - run: node scripts/contact-sheet-browser.mjs
       - run: node scripts/plate-alignment-browser.mjs
       - run: node scripts/folio-markup-browser.mjs
+      - run: node scripts/booklet-imposition-browser.mjs
       - run: node scripts/install-cards-browser.mjs
       - run: npm audit --audit-level=high
       - run: npm run build
-      - run: for c in scroll-card-stack aperture-compare print-fan proof-loupe crop-frame contact-sheet-sorter plate-alignment-grid folio-markup-pins; do npm pack --dry-run "./components/$c"; done
+      - run: for c in scroll-card-stack aperture-compare print-fan proof-loupe crop-frame contact-sheet-sorter plate-alignment-grid folio-markup-pins booklet-imposition; do npm pack --dry-run "./components/$c"; done
