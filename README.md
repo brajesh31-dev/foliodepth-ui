@@ -1,49 +1,94 @@
 # FolioDepth UI
 
-FolioDepth is a growing collection of independently installable UI
-components. Each control has its own folder, version, tests and standalone
-demo. The gallery lives in one shared repository. We add originals as
-first-party components, and rebuild behaviors observed in public references
-without using their code or artwork.
+**Browser-native controls for portfolios, print proofs, and visual archives.** Scroll through a collection, compare two exposures, or thumb through a deck of prints without taking people out of the page.
 
-## Components
+[Try the gallery](https://brajesh31-dev.github.io/foliodepth-ui/) · [Use this template](https://github.com/brajesh31-dev/foliodepth-ui/generate) · [Download a versioned snapshot](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/template-v1.0.0)
 
-| Component | Pattern | Try it |
+![An olive-glazed vessel from the original FolioDepth workshop studies](components/scroll-card-stack/demo-assets/vessel.jpg)
+
+## Contents
+
+- [Choose a component](#choose-a-component)
+- [Install and integrate](#install-and-integrate)
+- [Design and accessibility](#design-and-accessibility)
+- [Develop and verify](#develop-and-verify)
+- [Use the repository template](#use-the-repository-template)
+- [Documentation and support](#documentation-and-support)
+- [License and provenance](#license-and-provenance)
+
+## Choose a component
+
+| Component | Use it when | Preview |
 | --- | --- | --- |
-| [Scroll Card Stack](components/scroll-card-stack/README.md) | Scroll-linked editorial cards, independently built from one Framer reference | [Demo](https://brajesh31-dev.github.io/foliodepth-ui/components/scroll-card-stack/demo.html) |
-| [Aperture Compare](components/aperture-compare/README.md) | Original direct-manipulation image comparison | [Demo](https://brajesh31-dev.github.io/foliodepth-ui/components/aperture-compare/demo.html) |
-| [Print Fan](components/print-fan/README.md) | Original drag, flick and select deck | [Demo](https://brajesh31-dev.github.io/foliodepth-ui/components/print-fan/demo.html) |
+| [Scroll Card Stack](components/scroll-card-stack/README.md) | You want a reading sequence where the next article rises into a stack as the reader scrolls. | [Scroll the field collection](https://brajesh31-dev.github.io/foliodepth-ui/components/scroll-card-stack/demo.html) |
+| [Aperture Compare](components/aperture-compare/README.md) | Two registered images need to be compared on the same surface instead of side by side. | [Drag across the vessel proof](https://brajesh31-dev.github.io/foliodepth-ui/components/aperture-compare/demo.html) |
+| [Print Fan](components/print-fan/README.md) | A small deck of prints needs direct selection and room for each image to read. | [Grab and turn the contact prints](https://brajesh31-dev.github.io/foliodepth-ui/components/print-fan/demo.html) |
 
-## Use as a repository template
+These are separate controls, not interchangeable gallery skins. Use a simple list where people need to scan many items, a regular side-by-side layout where the images have different proportions, and a plain bookend-free reading layout when motion does not serve the story.
 
-Choose [Use this template](https://github.com/brajesh31-dev/foliodepth-ui/generate)
-for a fresh copy, or download the separately versioned template snapshot.
-Follow [the template guide](TEMPLATE.md) to run the demos, add a component and
-set your own publishing scope. Only Scroll Card Stack studied a Framer example;
-the two companion interactions are original FolioDepth components.
+## Install and integrate
 
-## Layout
+Choose a single component and import it once. Packages are published to [GitHub Packages](https://github.com/brajesh31-dev/foliodepth-ui/packages); no public npmjs.com publication is assumed. Configure your own scoped registry and GitHub credentials according to your organization's policy. Do not put a token in committed files or client JavaScript.
 
-- `components/<id>/`: source, TypeScript declarations, version, tests and demo.
-- `art/`: first-party demo scene sources, not part of package exports.
-- `scripts/`: staging and Browser verification.
-- `.github/`: exact-source checks and maintainers' release workflow.
+```ini
+@brajesh31-dev:registry=https://npm.pkg.github.com
+```
 
-Only one component package is released at a time. The early versions do
-not create a separate public repository per component. The package
-registry used by the workflow is GitHub Packages; public npmjs.com is
-separate and owner-managed.
+```sh
+npm install @brajesh31-dev/aperture-compare@1.0.0
+```
 
-## Development
+```js
+import '@brajesh31-dev/aperture-compare';
+```
 
-Serve the root over HTTP and open the demo. Use browser developer tools to
-switch between standard and reduced motion. Wheel, touch scroll and native
-buttons should all reach the same artwork and content. The stack never
-cancels the user's native scroll. Older cards remain real content;
-their transforms only change what they look like.
+```html
+<fd-aperture-compare label="Compare the two print proofs" value="50">
+  <img slot="before" src="./proof-warm.jpg" alt="The proof with warmer shadows">
+  <img slot="after" src="./proof-neutral.jpg" alt="The proof with neutral shadows">
+</fd-aperture-compare>
+```
 
-Run `npm test` for the component pose contract and `npm run test:browser`
-for the gallery behavior. Preview the first component on its own before
-adding another. Keep new artwork, build dependencies and licenses clear
-when contributing. All original component code is under the included
-[MIT license](LICENSE).
+Give both source images the same crop and aspect ratio. The component reveals an existing image; it does not color-correct, crop or upload images. If you are not using a bundler, download the versioned component from its GitHub Release and load its browser module with a relative `<script type="module">` URL. Serve your page over HTTP rather than opening it directly as a file.
+
+## Design and accessibility
+
+FolioDepth borrows from a print desk: paper and ink establish hierarchy, photographs anchor the composition, and the thing you touch is the thing that moves. A dragging gesture previews a choice rather than silently committing it. Scroll remains native. Where keyboard equivalents exist, they must reach the same meaningful states as pointer input; the individual guides list the supported controls. Reduced motion does not remove functionality.
+
+Use informative alternative text for meaningful images, and test with real content rather than only the demo. Keep critical labels outside imagery. If a proof requires color differences to be understood, give the two states descriptive labels instead of relying on the tint alone. Do not tuck interactive links inside a print that is itself intended to be grabbed.
+
+See [architecture and interaction contracts](docs/ARCHITECTURE.md) for state boundaries, input flow, and the criteria for a new component.
+
+## Develop and verify
+
+```sh
+npm ci
+npm test
+npx playwright install chromium
+npm run test:browser
+npm run build
+```
+
+Use the supported Node version in [`.node-version`](.node-version). Open the running gallery and test its component routes, not just unit helpers. When changing a gesture, check pointer cancellation, focus, keyboard endpoints, touch scrolling, and reduced motion. When preparing a release, verify exact build provenance, the package's contents, the deployed revision, and a clean installation before reporting it as live.
+
+Local tests are not a substitute for the corresponding hosted checks. Read [CONTRIBUTING](CONTRIBUTING.md) before proposing a change, and keep each commit to one meaningful file.
+
+## Use the repository template
+
+Use GitHub's template feature to start a fresh repository. Use the versioned snapshot if you need a reproducible baseline. The [template guide](TEMPLATE.md) covers renaming the repository and package scope, publishing with your own identity, and linking your own Pages URL. Copying the repository does not give you permission to publish under this project's scope.
+
+## Documentation and support
+
+| Need | Start here |
+| --- | --- |
+| Understand rendering, gestures and distribution | [Architecture](docs/ARCHITECTURE.md) |
+| Set up your own component library | [Template guide](TEMPLATE.md) |
+| Modify a component or propose a change | [Contributing](CONTRIBUTING.md) |
+| Report a demo or API issue | [GitHub issue forms](https://github.com/brajesh31-dev/foliodepth-ui/issues/new/choose) |
+| Privately report a security issue | [Security policy](SECURITY.md) |
+
+For a behavior report, include the component version, browser, device or viewport width, input method, reduced-motion setting, and shortest reproduction. For an install problem, include the package version and registry domain, but redact tokens and credentials.
+
+## License and provenance
+
+Original FolioDepth code is distributed under the [MIT License](LICENSE). The bundled demonstration still lifes are original to FolioDepth. Scroll Card Stack is the only component developed after observing a Framer Marketplace interaction; no Marketplace source or artwork ships with it. Aperture Compare and Print Fan are original companion designs.
