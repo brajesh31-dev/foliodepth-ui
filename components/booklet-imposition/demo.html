@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booklet Imposition Viewer | FolioDepth UI</title>
+<meta name="description" content="See which pages of a stapled booklet print together and how they read after folding. Spot blank padding before exporting.">
+<meta name="author" content="Brajesh Kumar (brajesh31 / brajesh31-dev)">
+<link rel="canonical" href="https://brajesh31-dev.github.io/foliodepth-ui/components/booklet-imposition/demo.html">
+<meta property="og:title" content="Booklet Imposition Viewer | FolioDepth UI">
+<meta property="og:image" content="https://brajesh31-dev.github.io/foliodepth-ui/components/booklet-imposition/demo-assets/gallery.svg">
+<meta property="og:image:alt" content="An ivory booklet opened to folios 02 and 03 across a blue-numbered printer sheet">
+<link rel="stylesheet" href="../../study.css">
+<script type="module" src="./index.js"></script>
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(14px,2vw,29px);align-items:start}
+.booklet{--booklet-pattern:url('./demo-assets/crest.svg')}
+.guide{padding-top:13px;border-top:1px solid var(--study-rule);color:var(--study-muted)}
+.guide h2{margin:0;color:var(--study-ink);font:italic 31px/1 Georgia,serif}.guide p{max-width:42ch}
+@media(max-width:765px){.desk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="study">
+<header class="bar"><a href="../../">FOLIODEPTH UI</a><span>STUDY 09 / SMALL EDITIONS</span><a href="./README.md">API guide ↗</a></header>
+<section class="intro"><div><p class="label">COASTAL FIELD GUIDE · SECOND DUMMY</p><h1>Booklet Viewer.</h1></div><p>Put a ten-page booklet on three sheets. Turn the outside sheet, then switch to reader view to see where the pages land after folding.</p></section>
+<div class="desk">
+ <fd-booklet-imposition class="booklet" page-count="10"></fd-booklet-imposition>
+ <aside class="guide"><h2>Two ways to see it</h2><p><strong>Printer view</strong> shows the numbered pair on the current face of one flat sheet. Start at Sheet 1, the outside.</p><p><strong>Reader view</strong> puts logical folios back in reading order. The first opening starts with the front cover, and blank padding is marked instead of being assigned a fake page number.</p><p>The diagram is for verification, not a driver setting. It does not determine paper size, duplex flipping, feed direction, or binding margins.</p><p><a href="./index.js" download="booklet-imposition.js">Download standalone JS ↓</a></p></aside>
+</div>
+</main>
+</html>
