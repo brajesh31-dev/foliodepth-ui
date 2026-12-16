@@ -7,6 +7,7 @@ FolioDepth is a collection of browser-native controls for editorial work: sequen
 - [System boundaries](#system-boundaries)
 - [Runtime flow](#runtime-flow)
 - [Interaction contracts](#interaction-contracts)
+- [Proof annotations](#proof-annotations)
 - [Artwork and presentation](#artwork-and-presentation)
 - [Verification and distribution](#verification-and-distribution)
 - [Design review for new controls](#design-review-for-new-controls)
@@ -48,12 +49,28 @@ Provisional state tells the user what will happen if they finish a gesture. Comm
 | Print Fan | A captured drag previews the fan. A deliberate throw or a tap on a card chooses a print; a short or canceled pull returns to the prior selection. Native buttons also navigate. | The gesture should feel physical without making gesture recognition a prerequisite for selection. |
 | Proof Loupe | A captured movement previews a magnified crop; release pins the exact point and cancellation restores the committed position. | An inspector needs to revisit a detail while retaining the wider print context. |
 | Crop Frame | Captured movement translates or resizes a normalized rectangle; cancellation restores the committed rectangle and presets account for image proportions. | The consumer can store a crop without transforming or uploading the source. |
-
 | Contact Sheet Sorter | A captured drag previews a destination, then emits an ordered array of stable IDs on commit. Earlier/later buttons and keyboard moves use the same order update. | Consumers can persist the order without coupling storage to pointer movement or DOM positions. |
-
 | Plate Alignment Grid | Move and rotate a transparent ink layer relative to an unchanged reference; report units in plate-relative percentages and physical degrees. | A two-layer registration needs the adjustment saved without baking it into either image. |
 
+| Folio Markup Pins | Keep labeled notes on stable IDs in image-relative coordinates; publish a snapshot only when a drag commits or an explicit edit completes. | A proof can resize without losing the relationship between an annotation and the detail it calls out. |
+
 Each contract needs a browser regression test for the committed outcome, not just a screenshot of the pose. Test interruption and cancellation as well as the happy path. Reduced motion keeps the same useful endpoints and removes nonessential movement.
+
+## Proof annotations
+
+The proof remains a regular image and the consumer supplies it. The element stores locations as fractions of that image's width and height, not absolute CSS pixels. For example, `{x:0.25,y:0.75}` describes the same printed detail on both a mobile screen and a wide monitor. Persist the proof identifier and revision **with** its notes in the host application; a replacement crop or a different image is not necessarily the same coordinate space.
+
+```mermaid
+flowchart TB
+  I["Viewer places or moves a pin"] --> A["Normalize against displayed proof"]
+  A --> P["Render an in-progress marker"]
+  P -->|Release| C["Commit stable note ID and coordinates"]
+  P -->|Escape or pointer cancellation| R["Restore committed coordinates"]
+  F["Keyboard or note form edits"] --> C
+  C --> E["Emit snapshot; host decides whether to persist"]
+```
+
+The visual overlay and the note editor represent the same collection. The browser component does not upload, synchronize, or persist notes. Treat external note text as plain text when you render snapshots elsewhere, and apply the application's own authorization when saving annotations contributed by other reviewers.
 
 ## Artwork and presentation
 
