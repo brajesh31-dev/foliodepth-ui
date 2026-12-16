@@ -138,6 +138,8 @@ The repository template, live gallery, and individually versioned packages are s
 | Understand rendering, gestures, and distribution | [Architecture](docs/ARCHITECTURE.md) |
 | Verify alternate inputs and motion behavior | [Accessibility](docs/ACCESSIBILITY.md) · [Testing](docs/TESTING.md) |
 | Understand browser data handling | [Privacy](docs/PRIVACY.md) |
+| Produce and verify distinctive gallery artwork | [Asset pipeline](docs/ASSET_PIPELINE.md) |
+| See earlier independent package releases | [Changelog](CHANGELOG.md) |
 | Prepare or verify a release | [Release verification](docs/RELEASE.md) · [Maintainers](MAINTAINERS.md) |
 | Contribute a change | [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) |
 | Ask a question or share a project | [Support](SUPPORT.md) · [Discussions](https://github.com/brajesh31-dev/foliodepth-ui/discussions) |
