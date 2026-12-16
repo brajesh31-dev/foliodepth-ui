@@ -1,0 +1,32 @@
+{
+  "name": "@brajesh31-dev/booklet-imposition",
+  "version": "1.0.0",
+  "description": "Inspect saddle-stitch sheet faces and reader spreads before exporting an editorial booklet.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": [
+    "./index.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/foliodepth-ui.git",
+    "directory": "components/booklet-imposition"
+  }
+}
