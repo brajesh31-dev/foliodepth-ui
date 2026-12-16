@@ -12,6 +12,7 @@ on:
           - proof-loupe
           - crop-frame
           - contact-sheet-sorter
+          - plate-alignment-grid
           - template
       verified_sha:
         description: Exact main SHA with passing hosted gates and matching Pages
@@ -65,6 +66,7 @@ jobs:
             proof-loupe) title="Proof Loupe";;
             crop-frame) title="Crop Frame";;
             contact-sheet-sorter) title="Contact Sheet Sorter";;
+            plate-alignment-grid) title="Plate Alignment Grid";;
             template) title="FolioDepth UI Starter Template";;
             *) exit 1;;
           esac
