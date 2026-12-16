@@ -64,6 +64,7 @@ The install commands use **GitHub Packages**, not npmjs.com. Set the scope in yo
 | Proof Loupe | `npm install @brajesh31-dev/proof-loupe@1.0.0` | [v1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/proof-loupe-v1.0.0) |
 | Crop Frame | `npm install @brajesh31-dev/crop-frame@1.0.0` | [v1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/crop-frame-v1.0.0) |
 | Contact Sheet Sorter | `npm install @brajesh31-dev/contact-sheet-sorter@1.0.0` | [v1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/contact-sheet-sorter-v1.0.0) |
+| Plate Alignment Grid | `npm install @brajesh31-dev/plate-alignment-grid@1.0.0` | [v1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/plate-alignment-grid-v1.0.0) |
 
 ### Example: compare two print proofs
 
