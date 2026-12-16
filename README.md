@@ -26,6 +26,7 @@
 
 These are separate controls, not interchangeable gallery skins. Use a simple list where people need to scan many items, a regular side-by-side layout where the images have different proportions, and a plain bookend-free reading layout when motion does not serve the story.
 | [Proof Loupe](components/proof-loupe/README.md) | A fixed detail needs closer inspection without taking over the entire page. | [Inspect the workshop print](https://brajesh31-dev.github.io/foliodepth-ui/components/proof-loupe/demo.html) |
+| [Crop Frame](components/crop-frame/README.md) | An image needs a precise editorial crop without editing its pixels. | [Compose the final binding shot](https://brajesh31-dev.github.io/foliodepth-ui/components/crop-frame/demo.html) |
 
 ## Install and integrate
 
