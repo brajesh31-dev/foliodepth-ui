@@ -26,8 +26,8 @@
 
 These are separate controls, not interchangeable gallery skins. Use a simple list where people need to scan many items, a regular side-by-side layout where the images have different proportions, and a plain bookend-free reading layout when motion does not serve the story.
 | [Proof Loupe](components/proof-loupe/README.md) | A fixed detail needs closer inspection without taking over the entire page. | [Inspect the workshop print](https://brajesh31-dev.github.io/foliodepth-ui/components/proof-loupe/demo.html) |
-| [Contact Sheet Sorter](components/contact-sheet-sorter/README.md) | A photographer needs to rearrange a small sequence without dragging being the only option. | [Try the editing table](https://brajesh31-dev.github.io/foliodepth-ui/components/contact-sheet-sorter/demo.html) |
 | [Crop Frame](components/crop-frame/README.md) | An image needs a precise editorial crop without editing its pixels. | [Compose the final binding shot](https://brajesh31-dev.github.io/foliodepth-ui/components/crop-frame/demo.html) |
+| [Contact Sheet Sorter](components/contact-sheet-sorter/README.md) | A photographer needs to rearrange a small sequence without dragging being the only option. | [Try the editing table](https://brajesh31-dev.github.io/foliodepth-ui/components/contact-sheet-sorter/demo.html) |
 
 ## Install and integrate
 
@@ -88,6 +88,7 @@ Use GitHub's template feature to start a fresh repository. Use the versioned sna
 | Set up your own component library | [Template guide](TEMPLATE.md) |
 | Verify keyboard, touch, and reduced-motion behavior | [Accessibility guide](docs/ACCESSIBILITY.md) |
 | Find the right support or feedback channel | [Support](SUPPORT.md) |
+| Reproduce a behavior or installation regression | [Testing guide](docs/TESTING.md) |
 | Review browser data handling | [Privacy guide](docs/PRIVACY.md) |
 | Check release and transfer responsibilities | [Release verification](docs/RELEASE.md) · [Maintainers](MAINTAINERS.md) |
 | Understand community expectations | [Code of conduct](CODE_OF_CONDUCT.md) |
