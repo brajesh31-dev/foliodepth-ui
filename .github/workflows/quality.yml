@@ -21,7 +21,8 @@ jobs:
       - run: npm run test:browser
       - run: node scripts/companions-browser.mjs
       - run: node scripts/proof-loupe-browser.mjs
+      - run: node scripts/crop-frame-browser.mjs
       - run: node scripts/install-cards-browser.mjs
       - run: npm audit --audit-level=high
       - run: npm run build
-      - run: for c in scroll-card-stack aperture-compare print-fan proof-loupe; do npm pack --dry-run "./components/$c"; done
+      - run: for c in scroll-card-stack aperture-compare print-fan proof-loupe crop-frame; do npm pack --dry-run "./components/$c"; done
