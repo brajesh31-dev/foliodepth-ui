@@ -22,6 +22,7 @@ These changes may be visible on Pages before they are included in a package or t
 | Plate Alignment Grid | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/plate-alignment-grid-v1.0.0) | Move and rotate a transparent ink layer, read its committed offsets, and cancel a provisional registration. |
 | Folio Markup Pins | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/folio-markup-pins-v1.0.0) | Place, rename, move and remove stable proof annotations; cancel a preview without saving it. |
 | Booklet Imposition | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/booklet-imposition-v1.0.0) | Inspect both sides of a printer sheet, mark padded blanks, and switch back to reading order. |
+| Caption Fit Gauge | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/caption-fit-gauge-v1.0.0) | Measure actual browser wrapping and check editable caption copy against a line budget. |
 
 ## Tagged template
 
