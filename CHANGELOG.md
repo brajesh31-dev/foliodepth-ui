@@ -26,4 +26,5 @@ These changes may be visible on Pages before they are included in a package or t
 
 ## Tagged template
 
+- [**Template 1.1.0**](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/template-v1.1.0): verified snapshot of ten components with the light gallery, installation shortcuts, deep project docs, and archive validation. A clean extraction passed installation, tests and the static build.
 - [**Template 1.0.0**](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/template-v1.0.0): a reproducible starter archive. It predates several of the gallery components and is not an umbrella package. Compare the [template options](TEMPLATE.md) before choosing a starting point.
