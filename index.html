@@ -1,38 +1,52 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FolioDepth UI: Interactive Web Components for Portfolios</title>
 <link rel="canonical" href="https://brajesh31-dev.github.io/foliodepth-ui/">
-<meta name="description" content="Explore browser-native UI by Brajesh Kumar: a scroll card stack, before-and-after image comparison, and an interactive print selector.">
+<meta name="description" content="Browser-native editorial controls by Brajesh Kumar for image comparison, cropping, precision inspection, arranging prints, and aligning ink plates.">
 <meta name="author" content="Brajesh Kumar (brajesh31 / brajesh31-dev)">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="FolioDepth UI: Interactive Web Components for Portfolios">
-<meta name="twitter:description" content="Explore browser-native UI by Brajesh Kumar: a scroll card stack, before-and-after image comparison, and an interactive print selector.">
+<meta name="twitter:description" content="Browser-native editorial controls by Brajesh Kumar for image comparison, cropping, precision inspection, arranging prints, and aligning ink plates.">
 <meta name="twitter:image" content="https://brajesh31-dev.github.io/foliodepth-ui/components/scroll-card-stack/demo-assets/vessel.jpg">
 <meta name="twitter:image:alt" content="Camellia floating in a green ceramic bowl">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FolioDepth UI">
 <meta property="og:title" content="FolioDepth UI: Interactive Web Components for Portfolios">
-<meta property="og:description" content="Explore browser-native UI by Brajesh Kumar: a scroll card stack, before-and-after image comparison, and an interactive print selector.">
+<meta property="og:description" content="Browser-native editorial controls by Brajesh Kumar for image comparison, cropping, precision inspection, arranging prints, and aligning ink plates.">
 <meta property="og:url" content="https://brajesh31-dev.github.io/foliodepth-ui/">
 <meta property="og:image" content="https://brajesh31-dev.github.io/foliodepth-ui/components/scroll-card-stack/demo-assets/vessel.jpg">
 <meta property="og:image:width" content="540">
 <meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="Camellia floating in a green ceramic bowl">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"FolioDepth UI","url":"https://brajesh31-dev.github.io/foliodepth-ui/","description":"Explore browser-native UI by Brajesh Kumar: a scroll card stack, before-and-after image comparison, and an interactive print selector.","inLanguage":"en","author":{"@type":"Person","name":"Brajesh Kumar","alternateName":["brajesh31","brajesh31-dev"],"url":"https://github.com/brajesh31-dev"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"FolioDepth UI","url":"https://brajesh31-dev.github.io/foliodepth-ui/","description":"Browser-native editorial controls by Brajesh Kumar for image comparison, cropping, precision inspection, arranging prints, and aligning ink plates.","inLanguage":"en","author":{"@type":"Person","name":"Brajesh Kumar","alternateName":["brajesh31","brajesh31-dev"],"url":"https://github.com/brajesh31-dev"}}</script>
 <style>
-:root{color-scheme:dark;background:#111812;color:#f2ead2;font:16px system-ui,sans-serif;--rule:#dac89b58;--gold:#dfbf7b;--soft:#d4d5bb}*{box-sizing:border-box}
-body{margin:0}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.frame{max-width:1150px;margin:auto;padding:23px 26px 45px}.mast{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:12px;font:650 10px monospace;letter-spacing:.15em;color:var(--gold)}.hero{display:grid;grid-template-columns:1fr 29%;gap:20px;align-items:end;padding:52px 0 39px}.hero h1{font:italic 400 clamp(63px,12vw,139px)/.87 Georgia,serif;letter-spacing:-.075em;margin:0}.label{font:650 10px monospace;letter-spacing:.17em;color:var(--gold);margin:0 0 14px}.hero p,.card p{color:var(--soft);line-height:1.46}.hero p:last-child{margin:0;max-width:31ch}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{min-width:0;background:#1c281f;border:1px solid var(--rule);border-radius:5px;overflow:hidden;padding-bottom:17px}.card figure{margin:0;aspect-ratio:4/4.2;overflow:hidden;background:#33463b}.card img{width:100%;height:100%;object-fit:cover;display:block}.card .words{padding:15px 15px 0}.card h2{font:italic 400 clamp(29px,4vw,42px)/.9 Georgia,serif;letter-spacing:-.055em;margin:0}.card p{font-size:13px;min-height:3.2em}.card nav{display:flex;gap:12px;justify-content:space-between;font:600 10px monospace;letter-spacing:.05em;color:var(--gold)}.original{color:var(--gold);font:650 10px monospace;letter-spacing:.09em;margin-bottom:8px;display:inline-block}.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:13px;margin-top:23px;padding-top:16px;border-top:1px solid var(--rule);font:600 11px monospace;letter-spacing:.07em}
-@media(max-width:700px){.frame{padding:15px}.mast span:nth-child(2){display:none}.hero{display:block;padding:30px 0 24px}.hero h1{font-size:clamp(53px,15vw,85px)}.hero p:last-child{margin-top:15px}.tiles{grid-template-columns:1fr}.card figure{aspect-ratio:16/9}.card p{min-height:0}}
-
-.install{border-top:1px solid var(--rule);margin:13px 15px 0;padding-top:10px}
-.install .install-method{margin:0 0 6px;color:var(--gold);font:650 10px/1.4 monospace;text-transform:uppercase;letter-spacing:.11em;min-height:0}
-.command{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px;padding:6px 6px 6px 8px;background:#101912;border:1px solid var(--rule);border-radius:4px}
-.command code{color:#faf1dc;font:12px/1.45 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all;min-width:0}
-.command button{min-height:36px;padding:4px 8px;color:#1d1911;background:#e9cf99;border:1px solid #e9cf99;border-radius:3px;font:650 12px system-ui,sans-serif;cursor:pointer}
-.command button:focus-visible,.command code:focus-visible,.install-help summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.install-links{display:flex;flex-wrap:wrap;gap:5px 13px;margin-top:8px;font:600 11px/1.5 system-ui,sans-serif;color:var(--gold)}
-.install-help{margin-top:18px;padding:10px 0;border-block:1px solid var(--rule);font:14px/1.5 system-ui,sans-serif}
-.install-help summary{cursor:pointer;color:#f2ead2}.install-help p{color:var(--soft)}.install-help code{overflow-wrap:anywhere}
+:root{color-scheme:light;background:#f5f1e8;color:#29231f;--paper:#f5f1e8;--sheet:#fffcf5;--ink:#29231f;--soft:#63584d;--rule:#d8cbbb;--accent:#8f3f2c;--accent-wash:#f7eae0;--recess:#f2ebe0;--utility:600 .68rem/1.4 ui-monospace,monospace;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-underline-offset:.22em}a:focus-visible,button:focus-visible,code:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.frame{max-width:1200px;margin:auto;padding:24px clamp(18px,4vw,48px) 48px}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--rule);padding:0 0 13px;color:var(--soft);font:var(--utility);letter-spacing:.11em}
+.mast span:first-child{color:var(--ink);font-weight:750}.mast a{color:var(--accent)}
+.hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(22px,5vw,64px);align-items:end;padding:clamp(32px,6vw,76px) 0 clamp(26px,4vw,46px);border-bottom:1px solid var(--rule);margin-bottom:22px}
+.hero h1{font:italic 400 clamp(58px,10.8vw,132px)/.85 Georgia,serif;letter-spacing:-.074em;margin:0}
+.label,.original,.install .install-method{color:var(--accent);font:var(--utility);letter-spacing:.09em;text-transform:uppercase}
+.label{margin:0 0 16px}.hero div>.label{margin:0 0 16px}.hero>p{max-width:34ch;margin:0 0 2px;color:var(--soft);font-size:clamp(.94rem,1.6vw,1.08rem);line-height:1.55}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+.card{display:flex;flex-direction:column;min-width:0;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;overflow:hidden;padding-bottom:17px;box-shadow:0 2px 6px #3f2a170b}
+.card figure{margin:0;aspect-ratio:4/4.2;overflow:hidden;background:#e8dac5;border-bottom:1px solid var(--rule)}.card img{display:block;width:100%;height:100%;object-fit:cover}
+.card .words{display:flex;flex:1;flex-direction:column;padding:17px 17px 0}.original{display:block;margin-bottom:8px}
+.card h2{font:italic 400 clamp(27px,3vw,40px)/.96 Georgia,serif;letter-spacing:-.054em;margin:0}
+.card p{font-size:.88rem;line-height:1.48;color:var(--soft);margin:9px 0 12px}
+.card nav{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;justify-content:space-between;margin-top:auto;font:var(--utility);letter-spacing:.045em;color:var(--accent)}
+.card nav a{display:inline-flex;align-items:center;min-height:36px}.card nav a:first-child{font-weight:750}
+.install{border-top:1px solid var(--rule);margin:7px 17px 0;padding-top:11px}.install .install-method{margin:0 0 6px}
+.command{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:5px 5px 5px 8px;background:var(--recess);border:1px solid var(--rule);border-radius:4px}
+.command code{color:var(--ink);font:.76rem/1.48 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all;min-width:0}
+.command button{min-height:44px;min-width:44px;padding:4px 8px;color:var(--accent);background:var(--sheet);border:1px solid #b58272;border-radius:3px;font:650 .77rem system-ui,sans-serif;cursor:pointer}
+.command button:hover{background:var(--accent-wash)}.install-links{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:8px;font:650 .74rem/1.45 system-ui,sans-serif;color:var(--accent)}
+.install-links a{display:inline-flex;align-items:center;min-height:28px}.install-help{margin-top:23px;padding:5px 0;border-block:1px solid var(--rule);font:.9rem/1.6 system-ui,sans-serif}
+.install-help summary{cursor:pointer;color:var(--ink);font-weight:650;padding:8px 0}.install-help p{max-width:75ch;color:var(--soft)}.install-help code{overflow-wrap:anywhere}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:13px;margin-top:25px;padding-top:16px;border-top:1px solid var(--rule);color:var(--soft);font:var(--utility);letter-spacing:.07em}.foot a{color:var(--accent)}
 .screen-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:880px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.frame{padding:16px 16px 34px}.mast{font-size:.64rem}.mast span:nth-child(2){display:none}.hero{display:block;padding:37px 0 24px;margin-bottom:16px}.hero h1{font-size:clamp(48px,15vw,85px)}.hero>p{margin-top:18px}.tiles{grid-template-columns:1fr}.card figure{aspect-ratio:5/3}.card .words{padding:15px 15px 0}.install{margin-inline:15px}.card nav a{min-height:44px}}
 </style>
 <main class="frame"><header class="mast"><span>FOLIODEPTH UI</span><span>THE QUIET WORKSHOP / VOLUME 01</span><a href="https://github.com/brajesh31-dev/foliodepth-ui">SHARED REPOSITORY ↗</a></header>
 <section class="hero"><div><p class="label">LAYERED EDITORIAL UI</p><h1>FolioDepth.</h1></div><p>Read through a collection, compare exposures, fan through prints, or inspect a detail under a loupe.</p></section>
