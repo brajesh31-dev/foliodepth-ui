@@ -14,6 +14,7 @@ on:
           - contact-sheet-sorter
           - plate-alignment-grid
           - folio-markup-pins
+          - booklet-imposition
           - template
       verified_sha:
         description: Exact main SHA with passing hosted gates and matching Pages
@@ -69,6 +70,7 @@ jobs:
             contact-sheet-sorter) title="Contact Sheet Sorter";;
             plate-alignment-grid) title="Plate Alignment Grid";;
             folio-markup-pins) title="Folio Markup Pins";;
+            booklet-imposition) title="Booklet Imposition";;
             template) title="FolioDepth UI Starter Template";;
             *) exit 1;;
           esac
