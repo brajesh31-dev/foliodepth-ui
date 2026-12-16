@@ -4,7 +4,6 @@ FolioDepth components are versioned independently. A gallery deploy does not pub
 
 ## Unreleased as packages
 
-- **Plate Alignment Grid:** move and rotate a transparent ink layer over its reference. Record committed offsets, adjust opacity without changing alignment, or cancel a provisional drag. Includes separate original print layers and a gallery illustration.
 - **Gallery and demos:** refreshed the page shells with a light editorial palette. Each gallery card has its own artwork, with checks for unique image content.
 - **Documentation:** redesigned the README around live demos, versioned install options, keyboard behavior, and a navigable documentation index.
 
@@ -20,6 +19,7 @@ These changes may be visible on Pages before they are included in a package or t
 | Proof Loupe | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/proof-loupe-v1.0.0) | Magnify a precise point at 2×, 3×, or 4× and pin it without losing the full proof. |
 | Crop Frame | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/crop-frame-v1.0.0) | Move and resize a crop, fit an aspect ratio, and retain the original image data. |
 | Contact Sheet Sorter | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/contact-sheet-sorter-v1.0.0) | Rearrange identified prints and expose the committed order rather than transient previews. |
+| Plate Alignment Grid | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/plate-alignment-grid-v1.0.0) | Move and rotate a transparent ink layer, read its committed offsets, and cancel a provisional registration. |
 
 ## Tagged template
 
