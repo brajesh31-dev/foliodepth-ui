@@ -15,6 +15,7 @@ on:
           - plate-alignment-grid
           - folio-markup-pins
           - booklet-imposition
+          - caption-fit-gauge
           - template
       verified_sha:
         description: Exact main SHA with passing hosted gates and matching Pages
@@ -71,6 +72,7 @@ jobs:
             plate-alignment-grid) title="Plate Alignment Grid";;
             folio-markup-pins) title="Folio Markup Pins";;
             booklet-imposition) title="Booklet Imposition";;
+            caption-fit-gauge) title="Caption Fit Gauge";;
             template) title="FolioDepth UI Starter Template";;
             *) exit 1;;
           esac
