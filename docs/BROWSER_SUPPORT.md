@@ -21,6 +21,7 @@ The suites in the [testing guide](TESTING.md) launch Chromium with Playwright. T
 | Proof Loupe and Crop Frame | Mouse positioning, keyboard adjustments, and cancel; pin/zoom and exact-ratio behavior respectively | Narrow touch inspection, positioning, reduced-motion behavior; crop checks also inject a touch drag |
 | Contact Sheet Sorter and Plate Alignment Grid | Pointer preview and commits, cancellation, keyboard controls; focus after reorder or rotation/opacity respectively | At 390 px, captured touch drags through Chromium's debugging protocol with reduced motion |
 | Folio Markup Pins and Booklet Imposition | Pointer and keyboard interaction, with cancel/commit checks and independently owned demo assets | At 390 px, touch interaction in a reduced-motion context |
+| Caption Fit Gauge | Real line wrapping, native budget and caption inputs, drag preview/cancel, keyboard width, and plain-text rendering | At 390 px, native touch range in reduced motion |
 | Gallery install controls | Browser-native copy and download behavior are exercised in the narrow suite | 390 px horizontal fit, clipboard with permissions granted, direct JS download path, and setup help |
 
 An emulated touch run can test pointer dispatch and viewport behavior, but it is not an iOS Safari, Android hardware, stylus, or assistive-technology test. A Chromium headless run should not be reported as validation for Firefox, WebKit, Safari, or any particular Chromium-derived retail browser. No cross-engine support floor is claimed here.
