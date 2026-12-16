@@ -70,6 +70,7 @@ The install commands use **GitHub Packages**, not npmjs.com. Set the scope in yo
 | Plate Alignment Grid | `npm install @brajesh31-dev/plate-alignment-grid@1.0.0` | [v1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/plate-alignment-grid-v1.0.0) |
 | Folio Markup Pins | `npm install @brajesh31-dev/folio-markup-pins@1.0.0` | [v1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/folio-markup-pins-v1.0.0) |
 | Booklet Imposition | `npm install @brajesh31-dev/booklet-imposition@1.0.0` | [v1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/booklet-imposition-v1.0.0) |
+| Caption Fit Gauge | `npm install @brajesh31-dev/caption-fit-gauge@1.0.0` | [v1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/caption-fit-gauge-v1.0.0) |
 
 ### Example: compare two print proofs
 
