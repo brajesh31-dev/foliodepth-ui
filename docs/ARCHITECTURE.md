@@ -8,6 +8,7 @@ FolioDepth is a collection of browser-native controls for editorial work: sequen
 - [Runtime flow](#runtime-flow)
 - [Interaction contracts](#interaction-contracts)
 - [Proof annotations](#proof-annotations)
+- [Booklet sheet order](#booklet-sheet-order)
 - [Artwork and presentation](#artwork-and-presentation)
 - [Verification and distribution](#verification-and-distribution)
 - [Design review for new controls](#design-review-for-new-controls)
@@ -54,6 +55,8 @@ Provisional state tells the user what will happen if they finish a gesture. Comm
 
 | Folio Markup Pins | Keep labeled notes on stable IDs in image-relative coordinates; publish a snapshot only when a drag commits or an explicit edit completes. | A proof can resize without losing the relationship between an annotation and the detail it calls out. |
 
+| Booklet Imposition | Preview the left and right slots for each side of a folded booklet sheet, independently from reader order. | Consecutive document pages rarely sit together on the same printed side. |
+
 Each contract needs a browser regression test for the committed outcome, not just a screenshot of the pose. Test interruption and cancellation as well as the happy path. Reduced motion keeps the same useful endpoints and removes nonessential movement.
 
 ## Proof annotations
@@ -71,6 +74,21 @@ flowchart TB
 ```
 
 The visual overlay and the note editor represent the same collection. The browser component does not upload, synchronize, or persist notes. Treat external note text as plain text when you render snapshots elsewhere, and apply the application's own authorization when saving annotations contributed by other reviewers.
+
+## Booklet sheet order
+
+A folded sheet provides four page slots. The component pads the document length to a multiple of four, then pairs complementary page numbers on one side of each sheet. For eight pages, the outer sheet prints `8 / 1` on the front and `2 / 7` on the back; the inner sheet carries `6 / 3` and `4 / 5`. A ten-page document uses a 12-slot layout: document pages 11 and 12 become labeled blank slots instead of PDF pages that do not exist.
+
+```mermaid
+flowchart LR
+  A["Logical document page count"] --> B["Round up to four slots per folded sheet"]
+  B --> C["Printer view: outer-to-inner side pairs"]
+  B --> D["Reader view: cover and adjacent spreads"]
+  C --> E["Label slots beyond the real document as blank"]
+  D --> E
+```
+
+Use this as a preview before deciding printer settings. The component does not generate a PDF, specify a duplex flip edge, calculate paper creep, or send commands to a printer. Its public snapshot gives a host application the page pairing and selected view without exposing the component's DOM.
 
 ## Artwork and presentation
 
