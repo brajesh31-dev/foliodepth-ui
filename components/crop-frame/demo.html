@@ -10,8 +10,8 @@
 <meta property="og:title" content="Crop Frame | FolioDepth UI">
 <meta property="og:description" content="Set a crop directly on an image and read out precise normalized coordinates.">
 <meta property="og:url" content="https://brajesh31-dev.github.io/foliodepth-ui/components/crop-frame/demo.html">
-<meta property="og:image" content="https://brajesh31-dev.github.io/foliodepth-ui/components/scroll-card-stack/demo-assets/binding.jpg">
-<meta property="og:image:alt" content="Hand-bound books and a sealed envelope in an original editorial still life">
+<meta property="og:image" content="https://brajesh31-dev.github.io/foliodepth-ui/components/crop-frame/demo-assets/poppy-study.jpg">
+<meta property="og:image:alt" content="Dried ochre poppy pods on a burgundy linen folio">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../study.css">
 <script type="module" src="./index.js"></script>
@@ -23,12 +23,12 @@
 <body>
 <main class="study">
 <header class="bar"><a href="../../">FOLIODEPTH UI</a><span>STUDY 05 / EDITORIAL CROP</span><a href="./README.md">API guide ↗</a></header>
-<section class="intro"><div><p class="label">COMPOSITION DESK</p><h1>Crop Frame.</h1></div><p>Give the sealed envelope a whole plate or crop down to the wax and paper. See the frame’s exact coordinates without changing the image.</p></section>
+<section class="intro"><div><p class="label">COMPOSITION DESK</p><h1>Crop Frame.</h1></div><p>Frame the whole stem or crop closely around the papery poppy pods. See the frame’s exact coordinates without changing the image.</p></section>
 <div class="plate">
-<fd-crop-frame label="Crop the hand-bound books and sealed envelope">
-<img src="../scroll-card-stack/demo-assets/binding.jpg" width="540" height="720" alt="A sealed cream envelope on hand-bound books">
+<fd-crop-frame label="Crop the poppy study">
+<img src="./demo-assets/poppy-study.jpg" width="540" height="720" alt="Dried ochre poppy pods on a burgundy linen folio">
 </fd-crop-frame>
-<aside class="register"><p class="folio">PLATE 05 / FINAL BINDING</p><h2>Crop coordinates</h2><p>Move the frame from its center or drag the bottom-right handle. Use a preset to fit the frame for a portrait, landscape, or square layout.</p><pre id="crop-coordinates" aria-label="Normalized crop coordinates"></pre><p>Coordinates are fractions of the original image. This preview does not upload, edit, or export the image pixels.</p></aside>
+<aside class="register"><p class="folio">PLATE 05 / POPPY STUDY</p><h2>Crop coordinates</h2><p>Move the frame from its center or drag the bottom-right handle. Use a preset to fit the frame for a portrait, landscape, or square layout.</p><pre id="crop-coordinates" aria-label="Normalized crop coordinates"></pre><p>Coordinates are fractions of the original image. This preview does not upload, edit, or export the image pixels.</p></aside>
 </div>
 </main>
 <script type="module">
