@@ -133,6 +133,7 @@ Local results are not a substitute for the matching hosted checks. Read [CONTRIB
 | Want to… | Start here |
 | --- | --- |
 | Build on the current repository | [Use this template on GitHub](https://github.com/brajesh31-dev/foliodepth-ui/generate). |
+| Download the verified ten-component starter | [Template v1.1.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/template-v1.1.0) includes the full gallery, build instructions, tests, and checksum. |
 | Reproduce the earlier starter snapshot | Download [template-v1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/template-v1.0.0). The tagged snapshot does not track later gallery additions. |
 | Rename and deploy your copy | Follow the [template setup guide](TEMPLATE.md) for ownership, package scope, and Pages configuration. |
 
