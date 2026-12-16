@@ -85,6 +85,9 @@ Use GitHub's template feature to start a fresh repository. Use the versioned sna
 | --- | --- |
 | Understand rendering, gestures and distribution | [Architecture](docs/ARCHITECTURE.md) |
 | Set up your own component library | [Template guide](TEMPLATE.md) |
+| Verify keyboard, touch, and reduced-motion behavior | [Accessibility guide](docs/ACCESSIBILITY.md) |
+| Find the right support or feedback channel | [Support](SUPPORT.md) |
+| Understand community expectations | [Code of conduct](CODE_OF_CONDUCT.md) |
 | Modify a component or propose a change | [Contributing](CONTRIBUTING.md) |
 | Ask a question or share a project | [GitHub Discussions](https://github.com/brajesh31-dev/foliodepth-ui/discussions) |
 | Report a demo or API issue | [GitHub issue forms](https://github.com/brajesh31-dev/foliodepth-ui/issues/new/choose) |
