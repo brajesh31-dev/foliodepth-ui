@@ -9,6 +9,7 @@ FolioDepth is a collection of browser-native controls for editorial work: sequen
 - [Interaction contracts](#interaction-contracts)
 - [Proof annotations](#proof-annotations)
 - [Booklet sheet order](#booklet-sheet-order)
+- [Caption wrapping](#caption-wrapping)
 - [Artwork and presentation](#artwork-and-presentation)
 - [Verification and distribution](#verification-and-distribution)
 - [Design review for new controls](#design-review-for-new-controls)
@@ -57,6 +58,8 @@ Provisional state tells the user what will happen if they finish a gesture. Comm
 
 | Booklet Imposition | Preview the left and right slots for each side of a folded booklet sheet, independently from reader order. | Consecutive document pages rarely sit together on the same printed side. |
 
+| Caption Fit Gauge | Read actual wrapped line count from the caption in its layout; move the column edge provisionally and commit width on release. | Exporters need a real line budget and a stable geometry value, not a character-count estimate. |
+
 Each contract needs a browser regression test for the committed outcome, not just a screenshot of the pose. Test interruption and cancellation as well as the happy path. Reduced motion keeps the same useful endpoints and removes nonessential movement.
 
 ## Proof annotations
@@ -89,6 +92,12 @@ flowchart LR
 ```
 
 Use this as a preview before deciding printer settings. The component does not generate a PDF, specify a duplex flip edge, calculate paper creep, or send commands to a printer. Its public snapshot gives a host application the page pairing and selected view without exposing the component's DOM.
+
+## Caption wrapping
+
+The real preview uses browser wrapping rather than dividing character count by an estimated width. A fixed line height lets the component convert the resulting text-block height into a count. The guide compares that count to a configurable budget without hiding overflow or altering the caption. Different glyph widths, hard line breaks and the host page's loaded font can change the result; the reading is for the current layout, not a promise about a PDF or print renderer.
+
+The width can preview during a drag without changing the committed snapshot. On release the host receives the committed text and column width, along with the measured line count. On cancel the preview falls back to the original width. Treat the measurement as relative to the host page's font and available space when persisting copy.
 
 ## Artwork and presentation
 
