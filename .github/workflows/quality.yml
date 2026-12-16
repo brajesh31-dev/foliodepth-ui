@@ -23,7 +23,8 @@ jobs:
       - run: node scripts/proof-loupe-browser.mjs
       - run: node scripts/crop-frame-browser.mjs
       - run: node scripts/contact-sheet-browser.mjs
+      - run: node scripts/plate-alignment-browser.mjs
       - run: node scripts/install-cards-browser.mjs
       - run: npm audit --audit-level=high
       - run: npm run build
-      - run: for c in scroll-card-stack aperture-compare print-fan proof-loupe crop-frame contact-sheet-sorter; do npm pack --dry-run "./components/$c"; done
+      - run: for c in scroll-card-stack aperture-compare print-fan proof-loupe crop-frame contact-sheet-sorter plate-alignment-grid; do npm pack --dry-run "./components/$c"; done
