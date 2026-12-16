@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio Markup Pins: Image Proof Notes | FolioDepth UI</title>
+<meta name="description" content="Anchor review notes to an editorial image, reposition notes by drag or keyboard, and export normalized coordinates.">
+<meta name="author" content="Brajesh Kumar (brajesh31 / brajesh31-dev)">
+<link rel="canonical" href="https://brajesh31-dev.github.io/foliodepth-ui/components/folio-markup-pins/demo.html">
+<meta property="og:title" content="Folio Markup Pins | FolioDepth UI">
+<meta property="og:image" content="https://brajesh31-dev.github.io/foliodepth-ui/components/folio-markup-pins/demo-assets/gallery.svg">
+<meta property="og:image:alt" content="A cream and copper spiral proof marked with three numbered editorial pins">
+<link rel="stylesheet" href="../../study.css">
+<script type="module" src="./index.js"></script>
+<style>
+.records{margin:22px 0;color:var(--study-muted);border-top:1px solid var(--study-rule);padding-top:12px}
+.records summary{color:var(--study-accent);cursor:pointer;font-weight:700}.records pre{overflow-wrap:anywhere;white-space:pre-wrap;background:var(--study-recess);color:var(--study-ink);padding:13px;border:1px solid var(--study-rule)}
+</style>
+<main class="study">
+<header class="bar"><a href="../../">FOLIODEPTH UI</a><span>STUDY 08 / EDITORIAL REVIEW</span><a href="./README.md">API guide ↗</a></header>
+<section class="intro"><div><p class="label">SECOND-PROOF REVIEW</p><h1>Markup Pins.</h1></div><p>Leave an ink note on the spiral study. Move the marks without disturbing the artwork, then inspect the coordinates you can save.</p></section>
+<fd-folio-markup-pins>
+ <img src="./demo-assets/proof.svg" width="540" height="720" alt="A copper spiral impression on textured vellum, with a ruled study title and footer">
+</fd-folio-markup-pins>
+<details class="records"><summary>Committed markup record</summary><pre id="record"></pre><a href="./index.js" download="folio-markup-pins.js">Download standalone JS ↓</a></details>
+</main>
+<script type="module">
+await customElements.whenDefined('fd-folio-markup-pins');
+const markup=document.querySelector('fd-folio-markup-pins'), record=document.querySelector('#record');
+markup.notes=[
+ {id:'ink-edge',x:.32,y:.49,label:'Soften the outside hatch'},
+ {id:'center-detail',x:.54,y:.45,label:'Keep the dark copper center'},
+ {id:'caption-spacing',x:.76,y:.86,label:'Increase caption margin'}
+];
+const show=()=>{record.textContent=JSON.stringify(markup.notes,null,2);};
+markup.addEventListener('foliomarkupchange',show);show();
+</script>
+</html>
