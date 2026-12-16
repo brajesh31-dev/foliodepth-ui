@@ -22,7 +22,7 @@
 <body>
 <main class="study">
 <header class="bar"><a href="../../">FOLIODEPTH UI</a><span>STUDY 06 / PRINT ORDER</span><a href="./README.md">API guide ↗</a></header>
-<section class="intro"><div><p class="label">THE EDITING TABLE</p><h1>Contact Sheet.</h1></div><p>Choose what the viewer sees first. Move the quiet vessel study before the cover, or end the sequence on the studio tools.</p></section>
+<section class="intro"><div><p class="label">THE EDITING TABLE</p><h1>Contact Sheet.</h1></div><p>Choose what the viewer sees first. Lead with the woodcut block, or put the ink roller first to show how the edition was made.</p></section>
 <div class="desk">
 <fd-contact-sheet-sorter></fd-contact-sheet-sorter>
 <aside class="register"><h2>Shot list</h2><p>Release the print over its new position to commit. Moving it outside the contact sheet or pressing Escape leaves the order alone.</p><p><code id="sequence" aria-label="Current shot order"></code></p><p><a href="./index.js" download="contact-sheet-sorter.js">Download standalone JS ↓</a></p></aside>
@@ -31,11 +31,11 @@
 await customElements.whenDefined('fd-contact-sheet-sorter');
 const sheet=document.querySelector('fd-contact-sheet-sorter');
 sheet.items=[
- ['binding','Sealed binding','A wax-sealed envelope on a stack of hand-bound books'],
- ['notebook','Botanical notebook','An open botanical notebook on paper'],
- ['tools','Studio tools','Brass scissors and a red spool'],
- ['vessel','Clay vessel','A clay vessel beside folded paper']
-].map(([id,label,alt])=>({id,label,alt,src:new URL('../scroll-card-stack/demo-assets/'+id+'.jpg',location.href).href}));
+ ['woodcut-block','Woodcut block','A reddish carved printing block engraved with parallel cuts'],
+ ['ink-roller','Ink roller','A cobalt ink roller with a wooden handle'],
+ ['folded-stock','Folded stock','A folded cream sheet showing its paper grain'],
+ ['letterpress-clip','Letterpress clip','A red-brown press clip with raised wire handles']
+].map(([id,label,alt])=>({id,label,alt,src:new URL('./demo-assets/'+id+'.svg',location.href).href}));
 const show=()=>{document.querySelector('#sequence').textContent=sheet.items.map(print=>print.id).join(' → ');};
 sheet.addEventListener('sheetorderchange',show);show();
 </script>
