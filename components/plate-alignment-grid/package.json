@@ -1,0 +1,32 @@
+{
+  "name": "@brajesh31-dev/plate-alignment-grid",
+  "version": "1.0.0",
+  "description": "Register two print layers with direct manipulation and accessible alignment controls.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": [
+    "./index.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/foliodepth-ui.git",
+    "directory": "components/plate-alignment-grid"
+  }
+}
