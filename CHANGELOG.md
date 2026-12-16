@@ -21,6 +21,7 @@ These changes may be visible on Pages before they are included in a package or t
 | Contact Sheet Sorter | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/contact-sheet-sorter-v1.0.0) | Rearrange identified prints and expose the committed order rather than transient previews. |
 | Plate Alignment Grid | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/plate-alignment-grid-v1.0.0) | Move and rotate a transparent ink layer, read its committed offsets, and cancel a provisional registration. |
 | Folio Markup Pins | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/folio-markup-pins-v1.0.0) | Place, rename, move and remove stable proof annotations; cancel a preview without saving it. |
+| Booklet Imposition | [1.0.0](https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/booklet-imposition-v1.0.0) | Inspect both sides of a printer sheet, mark padded blanks, and switch back to reading order. |
 
 ## Tagged template
 
