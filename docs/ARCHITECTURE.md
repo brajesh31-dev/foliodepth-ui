@@ -47,6 +47,7 @@ Provisional state tells the user what will happen if they finish a gesture. Comm
 | Aperture Compare | The split follows the captured pointer and stays within the proof. Its native range supplies precision keyboard control. | A proofing control should let the user inspect an exact boundary without having to drag. |
 | Print Fan | A captured drag previews the fan. A deliberate throw or a tap on a card chooses a print; a short or canceled pull returns to the prior selection. Native buttons also navigate. | The gesture should feel physical without making gesture recognition a prerequisite for selection. |
 | Proof Loupe | A captured movement previews a magnified crop; release pins the exact point and cancellation restores the committed position. | An inspector needs to revisit a detail while retaining the wider print context. |
+| Crop Frame | Captured movement translates or resizes a normalized rectangle; cancellation restores the committed rectangle and presets account for image proportions. | The consumer can store a crop without transforming or uploading the source. |
 
 Each contract needs a browser regression test for the committed outcome, not just a screenshot of the pose. Test interruption and cancellation as well as the happy path. Reduced motion keeps the same useful endpoints and removes nonessential movement.
 
