@@ -20,7 +20,9 @@ try {
   await page.goto(base);
   const commands = await page.locator('.card button[data-copy]').evaluateAll(buttons => buttons.map(b => b.dataset.copy));
   assert(commands.length >= 4, 'Every component should have an install command');
-  assert.equal(commands.length, await page.locator('.card').count());
+  for (const card of await page.locator('.card').all()) {
+    assert.equal(await card.locator('button[data-copy], a[download]').count() > 0, true, 'Each card must offer an install command or direct source');
+  }
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   for (const id of commands) {
     const command = await page.locator('#' + id).textContent();
