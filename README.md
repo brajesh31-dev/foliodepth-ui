@@ -2,7 +2,7 @@
 
 # FolioDepth UI
 
-**A print desk for the browser.** Put an image under glass, line up two proofs, or arrange a sheet of contact prints. Each control works on its own, with no framework required.
+**A print desk for the browser.** Put an image under glass, line up two proofs, arrange a sheet of contact prints, or mark corrections directly on an image. Each control works on its own, with no framework required.
 
 [**Explore the live gallery ↗**](https://brajesh31-dev.github.io/foliodepth-ui/) · [Browse component releases](https://github.com/brajesh31-dev/foliodepth-ui/releases) · [Start from the repository template](https://github.com/brajesh31-dev/foliodepth-ui/generate)
 
@@ -39,6 +39,7 @@ FolioDepth is for editorial tools, portfolios, and visual archives. A scroll-dri
 | [Crop Frame](components/crop-frame/README.md) | Compose a bounded crop, resize from a corner, or fit a precise aspect ratio while retaining the source pixels. | [Frame the poppy still life ↗](https://brajesh31-dev.github.io/foliodepth-ui/components/crop-frame/demo.html) |
 | [Contact Sheet Sorter](components/contact-sheet-sorter/README.md) | Rearrange a set of prints with stable IDs and get one committed order, not a stream of hover updates. | [Sequence the contact sheet ↗](https://brajesh31-dev.github.io/foliodepth-ui/components/contact-sheet-sorter/demo.html) |
 | [Plate Alignment Grid](components/plate-alignment-grid/README.md) | Translate and rotate a transparent ink plate over a fixed reference, then save the exact registration. | [Align two ink passes ↗](https://brajesh31-dev.github.io/foliodepth-ui/components/plate-alignment-grid/demo.html) · [Standalone JS](https://brajesh31-dev.github.io/foliodepth-ui/components/plate-alignment-grid/index.js) |
+| [Folio Markup Pins](components/folio-markup-pins/README.md) | Anchor editable review notes to a specific detail without changing the image. | [Annotate the proof ↗](https://brajesh31-dev.github.io/foliodepth-ui/components/folio-markup-pins/demo.html) · [Standalone JS](https://brajesh31-dev.github.io/foliodepth-ui/components/folio-markup-pins/index.js) |
 
 Use a plain list when readers need to scan a long collection, or a side-by-side layout when two prints cannot share the same crop. These controls work best when the gesture serves the task.
 
