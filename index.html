@@ -22,12 +22,78 @@
 :root{color-scheme:dark;background:#111812;color:#f2ead2;font:16px system-ui,sans-serif;--rule:#dac89b58;--gold:#dfbf7b;--soft:#d4d5bb}*{box-sizing:border-box}
 body{margin:0}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.frame{max-width:1150px;margin:auto;padding:23px 26px 45px}.mast{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:12px;font:650 10px monospace;letter-spacing:.15em;color:var(--gold)}.hero{display:grid;grid-template-columns:1fr 29%;gap:20px;align-items:end;padding:52px 0 39px}.hero h1{font:italic 400 clamp(63px,12vw,139px)/.87 Georgia,serif;letter-spacing:-.075em;margin:0}.label{font:650 10px monospace;letter-spacing:.17em;color:var(--gold);margin:0 0 14px}.hero p,.card p{color:var(--soft);line-height:1.46}.hero p:last-child{margin:0;max-width:31ch}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{min-width:0;background:#1c281f;border:1px solid var(--rule);border-radius:5px;overflow:hidden;padding-bottom:17px}.card figure{margin:0;aspect-ratio:4/4.2;overflow:hidden;background:#33463b}.card img{width:100%;height:100%;object-fit:cover;display:block}.card .words{padding:15px 15px 0}.card h2{font:italic 400 clamp(29px,4vw,42px)/.9 Georgia,serif;letter-spacing:-.055em;margin:0}.card p{font-size:13px;min-height:3.2em}.card nav{display:flex;gap:12px;justify-content:space-between;font:600 10px monospace;letter-spacing:.05em;color:var(--gold)}.original{color:var(--gold);font:650 10px monospace;letter-spacing:.09em;margin-bottom:8px;display:inline-block}.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:13px;margin-top:23px;padding-top:16px;border-top:1px solid var(--rule);font:600 11px monospace;letter-spacing:.07em}
 @media(max-width:700px){.frame{padding:15px}.mast span:nth-child(2){display:none}.hero{display:block;padding:30px 0 24px}.hero h1{font-size:clamp(53px,15vw,85px)}.hero p:last-child{margin-top:15px}.tiles{grid-template-columns:1fr}.card figure{aspect-ratio:16/9}.card p{min-height:0}}
+
+.install{border-top:1px solid var(--rule);margin:13px 15px 0;padding-top:10px}
+.install .install-method{margin:0 0 6px;color:var(--gold);font:650 10px/1.4 monospace;text-transform:uppercase;letter-spacing:.11em;min-height:0}
+.command{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px;padding:6px 6px 6px 8px;background:#101912;border:1px solid var(--rule);border-radius:4px}
+.command code{color:#faf1dc;font:12px/1.45 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all;min-width:0}
+.command button{min-height:36px;padding:4px 8px;color:#1d1911;background:#e9cf99;border:1px solid #e9cf99;border-radius:3px;font:650 12px system-ui,sans-serif;cursor:pointer}
+.command button:focus-visible,.command code:focus-visible,.install-help summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.install-links{display:flex;flex-wrap:wrap;gap:5px 13px;margin-top:8px;font:600 11px/1.5 system-ui,sans-serif;color:var(--gold)}
+.install-help{margin-top:18px;padding:10px 0;border-block:1px solid var(--rule);font:14px/1.5 system-ui,sans-serif}
+.install-help summary{cursor:pointer;color:#f2ead2}.install-help p{color:var(--soft)}.install-help code{overflow-wrap:anywhere}
+.screen-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 <main class="frame"><header class="mast"><span>FOLIODEPTH UI</span><span>THE QUIET WORKSHOP / VOLUME 01</span><a href="https://github.com/brajesh31-dev/foliodepth-ui">SHARED REPOSITORY ↗</a></header>
 <section class="hero"><div><p class="label">LAYERED EDITORIAL UI</p><h1>FolioDepth.</h1></div><p>Read through a collection, compare exposures, fan through prints, or inspect a detail under a loupe.</p></section>
 <section class="tiles" aria-label="Independently packaged controls">
- <article class="card"><figure><img src="./components/scroll-card-stack/demo-assets/binding.jpg" width="540" height="720" alt="Sealed envelope and hand-bound books"></figure><div class="words"><span class="original">01 / REFERENCE STUDY</span><h2>Scroll Card Stack</h2><p>Photos rise one by one against a pinned heading. Reverse the scroll to unwind the stack.</p><nav><a href="./components/scroll-card-stack/demo.html">PLAY ↗</a><a href="./components/scroll-card-stack/README.md">API GUIDE</a></nav></div></article>
- <article class="card"><figure><img src="./components/scroll-card-stack/demo-assets/vessel.jpg" width="540" height="720" alt="A camellia floats in a bowl of still water"></figure><div class="words"><span class="original">02 / ORIGINAL CONTROL</span><h2>Aperture Compare</h2><p>Drag the divider over the image itself to reveal the other exposure.</p><nav><a href="./components/aperture-compare/demo.html">PLAY ↗</a><a href="./components/aperture-compare/README.md">API GUIDE</a></nav></div></article>
- <article class="card"><figure><img src="./components/scroll-card-stack/demo-assets/notebook.jpg" width="540" height="720" alt="Botanical pages and two brass tools"></figure><div class="words"><span class="original">03 / ORIGINAL CONTROL</span><h2>Print Fan</h2><p>Pull or flick a print out of the deck. A small pull settles back without switching.</p><nav><a href="./components/print-fan/demo.html">PLAY ↗</a><a href="./components/print-fan/README.md">API GUIDE</a></nav></div></article>
- <article class="card"><figure><img src="./components/scroll-card-stack/demo-assets/tools.jpg" width="540" height="720" loading="lazy" alt="Brass scissors and a red spool on a workshop print"></figure><div class="words"><span class="original">04 / ORIGINAL CONTROL</span><h2>Proof Loupe</h2><p>Place a magnifying lens over a detail, pin the spot, and choose 2×, 3× or 4×.</p><nav><a href="./components/proof-loupe/demo.html">PLAY ↗</a><a href="./components/proof-loupe/README.md">API GUIDE</a></nav></div></article>
-</section><footer class="foot"><a href="https://github.com/brajesh31-dev/foliodepth-ui/generate">USE THIS TEMPLATE ↗</a><a href="./TEMPLATE.md">TEMPLATE GUIDE</a><a href="./LICENSE">MIT LICENSE</a><a href="https://github.com/brajesh31-dev/foliodepth-ui/discussions">DISCUSSIONS ↗</a><span>BY <a href="https://github.com/brajesh31-dev">BRAJESH KUMAR</a> / BRAJESH31</span></footer></main></html>
+ <article class="card"><figure><img src="./components/scroll-card-stack/demo-assets/binding.jpg" width="540" height="720" alt="Sealed envelope and hand-bound books"></figure><div class="words"><span class="original">01 / SCROLL SEQUENCE</span><h2>Scroll Card Stack</h2><p>Photos rise one by one against a pinned heading. Reverse the scroll to unwind the stack.</p><nav><a href="./components/scroll-card-stack/demo.html">PLAY ↗</a><a href="./components/scroll-card-stack/README.md">API GUIDE</a></nav></div>
+ <section class="install" aria-label="Install Scroll Card Stack">
+  <p class="install-method">GitHub Packages</p>
+  <div class="command"><code id="install-scroll-card-stack" tabindex="0">npm install @brajesh31-dev/scroll-card-stack@1.0.0</code><button type="button" data-copy="install-scroll-card-stack" aria-label="Copy Scroll Card Stack install command" hidden>Copy</button></div>
+  <div class="install-links"><a href="https://github.com/brajesh31-dev/foliodepth-ui/releases/download/scroll-card-stack-v1.0.0/brajesh31-dev-scroll-card-stack-1.0.0.tgz">Download .tgz</a><a href="https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/scroll-card-stack-v1.0.0">Release &amp; checksums</a></div>
+ </section></article>
+ <article class="card"><figure><img src="./components/scroll-card-stack/demo-assets/vessel.jpg" width="540" height="720" alt="A camellia floats in a bowl of still water"></figure><div class="words"><span class="original">02 / ORIGINAL CONTROL</span><h2>Aperture Compare</h2><p>Drag the divider over the image itself to reveal the other exposure.</p><nav><a href="./components/aperture-compare/demo.html">PLAY ↗</a><a href="./components/aperture-compare/README.md">API GUIDE</a></nav></div>
+ <section class="install" aria-label="Install Aperture Compare">
+  <p class="install-method">GitHub Packages</p>
+  <div class="command"><code id="install-aperture-compare" tabindex="0">npm install @brajesh31-dev/aperture-compare@1.0.0</code><button type="button" data-copy="install-aperture-compare" aria-label="Copy Aperture Compare install command" hidden>Copy</button></div>
+  <div class="install-links"><a href="https://github.com/brajesh31-dev/foliodepth-ui/releases/download/aperture-compare-v1.0.0/brajesh31-dev-aperture-compare-1.0.0.tgz">Download .tgz</a><a href="https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/aperture-compare-v1.0.0">Release &amp; checksums</a></div>
+ </section></article>
+ <article class="card"><figure><img src="./components/scroll-card-stack/demo-assets/notebook.jpg" width="540" height="720" alt="Botanical pages and two brass tools"></figure><div class="words"><span class="original">03 / ORIGINAL CONTROL</span><h2>Print Fan</h2><p>Pull or flick a print out of the deck. A small pull settles back without switching.</p><nav><a href="./components/print-fan/demo.html">PLAY ↗</a><a href="./components/print-fan/README.md">API GUIDE</a></nav></div>
+ <section class="install" aria-label="Install Print Fan">
+  <p class="install-method">GitHub Packages</p>
+  <div class="command"><code id="install-print-fan" tabindex="0">npm install @brajesh31-dev/print-fan@1.0.0</code><button type="button" data-copy="install-print-fan" aria-label="Copy Print Fan install command" hidden>Copy</button></div>
+  <div class="install-links"><a href="https://github.com/brajesh31-dev/foliodepth-ui/releases/download/print-fan-v1.0.0/brajesh31-dev-print-fan-1.0.0.tgz">Download .tgz</a><a href="https://github.com/brajesh31-dev/foliodepth-ui/releases/tag/print-fan-v1.0.0">Release &amp; checksums</a></div>
+ </section></article>
+ <article class="card"><figure><img src="./components/scroll-card-stack/demo-assets/tools.jpg" width="540" height="720" loading="lazy" alt="Brass scissors and a red spool on a workshop print"></figure><div class="words"><span class="original">04 / ORIGINAL CONTROL</span><h2>Proof Loupe</h2><p>Place a magnifying lens over a detail, pin the spot, and choose 2×, 3× or 4×.</p><nav><a href="./components/proof-loupe/demo.html">PLAY ↗</a><a href="./components/proof-loupe/README.md">API GUIDE</a></nav></div>
+ <section class="install" aria-label="Install Proof Loupe">
+  <p class="install-method">Standalone module</p>
+  <div class="command"><code id="install-proof-loupe" tabindex="0">curl -fsSL https://brajesh31-dev.github.io/foliodepth-ui/components/proof-loupe/index.js -o proof-loupe.js</code><button type="button" data-copy="install-proof-loupe" aria-label="Copy Proof Loupe install command" hidden>Copy</button></div>
+  <div class="install-links"><a download="proof-loupe.js" href="./components/proof-loupe/index.js">Download JS</a><span>Registry release pending</span></div>
+ </section></article>
+</section>
+<details class="install-help" id="install-setup">
+ <summary>Set up npm or install from a download</summary>
+ <p>The scoped commands use GitHub Packages, not npmjs.com. In your project’s <code>.npmrc</code>, set <code>@brajesh31-dev:registry=https://npm.pkg.github.com</code> and authenticate to GitHub Packages. Keep credentials out of source control.</p>
+ <p>To skip registry setup, download a release archive and run <code>npm install ./name-of-downloaded-file.tgz</code> from its directory, or use the standalone JavaScript module where offered.</p>
+</details>
+<p class="screen-only" id="copy-status" role="status"></p>
+<footer class="foot"><a href="https://github.com/brajesh31-dev/foliodepth-ui/generate">USE THIS TEMPLATE ↗</a><a href="./TEMPLATE.md">TEMPLATE GUIDE</a><a href="./LICENSE">MIT LICENSE</a><a href="https://github.com/brajesh31-dev/foliodepth-ui/discussions">DISCUSSIONS ↗</a><span>BY <a href="https://github.com/brajesh31-dev">BRAJESH KUMAR</a> / BRAJESH31</span></footer></main>
+<script type="module">
+const status = document.getElementById('copy-status');
+for (const button of document.querySelectorAll('button[data-copy]')) {
+ button.hidden = false;
+ let reset;
+ button.addEventListener('click', async () => {
+  const command = document.getElementById(button.dataset.copy);
+  clearTimeout(reset);
+  try {
+   if (!navigator.clipboard?.writeText) throw Error('Clipboard unavailable');
+   await navigator.clipboard.writeText(command.textContent);
+   button.textContent = 'Copied';
+   status.textContent = 'Install command copied.';
+  } catch {
+   command.focus();
+   const selection = window.getSelection();
+   const range = document.createRange();
+   range.selectNodeContents(command);
+   selection.removeAllRanges();
+   selection.addRange(range);
+   button.textContent = 'Selected';
+   status.textContent = 'Install command selected. Copy it using your device.';
+  }
+  reset = setTimeout(() => { button.textContent = 'Copy'; status.textContent = ''; }, 2600);
+ });
+}
+</script>
+</html>
