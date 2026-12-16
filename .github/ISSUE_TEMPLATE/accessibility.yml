@@ -1,0 +1,24 @@
+name: Accessibility regression
+description: Report a concrete barrier with keyboard, touch, assistive technology, zoom, or reduced motion.
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component and version
+      description: Include the live demo route or the package version you tested.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Browser, input, and relevant preferences
+      description: Include assistive technology, zoom level, reduced motion, or forced colors if relevant. Do not share medical or private information.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Steps, observed barrier, and expected outcome
+      description: Tell us what task you were trying to complete, what happened, and what a successful outcome would look like.
+    validations:
+      required: true
