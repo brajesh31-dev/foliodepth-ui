@@ -32,7 +32,5 @@ Demo assets are not included in the npm archive.
 
 Tab to the proof and use arrows, Home, or End. Vertical touch scrolling
 remains available. Reduced motion keeps positioning and values intact.
-This is an independent original component; no Marketplace artwork or code
-is bundled.
 
 [Live demo](https://brajesh31-dev.github.io/foliodepth-ui/components/aperture-compare/demo.html) · [MIT license](https://github.com/brajesh31-dev/foliodepth-ui/blob/main/components/aperture-compare/LICENSE)
