@@ -13,6 +13,7 @@ on:
           - crop-frame
           - contact-sheet-sorter
           - plate-alignment-grid
+          - folio-markup-pins
           - template
       verified_sha:
         description: Exact main SHA with passing hosted gates and matching Pages
@@ -67,6 +68,7 @@ jobs:
             crop-frame) title="Crop Frame";;
             contact-sheet-sorter) title="Contact Sheet Sorter";;
             plate-alignment-grid) title="Plate Alignment Grid";;
+            folio-markup-pins) title="Folio Markup Pins";;
             template) title="FolioDepth UI Starter Template";;
             *) exit 1;;
           esac
