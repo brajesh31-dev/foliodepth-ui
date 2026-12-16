@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 720" width="540" height="720">
+<title>Light booklet with blue folio numbers, held above a coastal printer sheet</title>
+<defs>
+ <pattern id="board" width="30" height="43" patternUnits="userSpaceOnUse"><path d="M5 7h11m9 23h4M0 39h6" stroke="#846d57" opacity=".18" stroke-width=".7"/></pattern>
+ <pattern id="str" width="8" height="9" patternUnits="userSpaceOnUse"><path d="M2 0l4 7" stroke="#5e6682" stroke-width=".5" opacity=".26"/></pattern>
+</defs>
+<path d="M0 0h540v720H0z" fill="#e6d8bb"/><path d="M0 0h540v720H0z" fill="url(#board)"/>
+<g transform="translate(49 127) rotate(-10 220 220)">
+ <rect x="7" y="7" width="438" height="392" fill="#8a7156" opacity=".22"/>
+ <rect width="438" height="392" fill="#faeccb" stroke="#a6865d"/>
+ <path d="M219 0v392m-201-42h402" stroke="#ada16d" stroke-dasharray="5 8"/>
+ <path d="M18 38h402M18 52h402" stroke="#ad9b75" opacity=".44"/>
+ <text x="82" y="190" fill="#395276" font-size="88" font-family="Georgia, serif" font-style="italic">12</text>
+ <text x="311" y="190" fill="#395276" font-size="88" font-family="Georgia, serif" font-style="italic">01</text>
+ <g fill="#5b5f68" font-size="12" letter-spacing="1.1" font-family="monospace"><text x="21" y="370">FRONT / OUTER</text><text x="417" y="370" text-anchor="end">FLAT PRINTER VIEW</text></g>
+</g>
+<g transform="translate(180 300) rotate(15 142 160)">
+ <path d="M6 41q62-19 137-1 83-18 146 2v293q-72-16-146 3-72-19-137-4z" fill="#806749" opacity=".32"/>
+ <path d="M0 35q62-19 144-2 70-18 137 2v292q-72-16-137 4-72-20-144-6z" fill="#ccc099" stroke="#8e7559"/>
+ <path d="M0 26q62-19 144 1 69-20 137-2v292q-68-14-137 5-70-19-144-6z" fill="#fff3d5" stroke="#a58762"/>
+ <path d="M144 27v295" stroke="#927755" stroke-width="1.4"/>
+ <path d="M14 43q48-13 117-1v263q-60-16-117-5Zm146-1q70-16 106-2v260q-47-10-106 4Z" fill="url(#str)" opacity=".48"/>
+ <g transform="translate(28 117)" fill="none" stroke="#36536c" stroke-width="2.4">
+  <path d="m24 70 8-46h15l9 47M28 24h22V11H28Zm-2-13h26L39-4ZM29 40h22m-24 17h24M9 74c15-6 27-5 38-2 14 5 24 3 36-2"/>
+  <path d="M17 15 4 9m58 5 14-6" stroke-dasharray="3 3"/>
+ </g>
+ <g fill="#395276" font-size="44" font-family="Georgia, serif" font-style="italic"><text x="205" y="153">03</text><text x="46" y="260">02</text></g>
+ <g fill="#766344" font-size="9" font-family="monospace"><text x="34" y="279">LEFT / VERSO</text><text x="182" y="181">RIGHT / RECTO</text></g>
+</g>
+</svg>
