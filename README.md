@@ -25,6 +25,7 @@
 | [Print Fan](components/print-fan/README.md) | A small deck of prints needs direct selection and room for each image to read. | [Grab and turn the contact prints](https://brajesh31-dev.github.io/foliodepth-ui/components/print-fan/demo.html) |
 
 These are separate controls, not interchangeable gallery skins. Use a simple list where people need to scan many items, a regular side-by-side layout where the images have different proportions, and a plain bookend-free reading layout when motion does not serve the story.
+| [Proof Loupe](components/proof-loupe/README.md) | A fixed detail needs closer inspection without taking over the entire page. | [Inspect the workshop print](https://brajesh31-dev.github.io/foliodepth-ui/components/proof-loupe/demo.html) |
 
 ## Install and integrate
 
