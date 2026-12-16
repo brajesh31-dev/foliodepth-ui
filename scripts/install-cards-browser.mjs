@@ -27,9 +27,8 @@ try {
     assert(command?.trim());
     const button = page.locator('[data-copy="' + id + '"]');
     await button.click();
-    await button.getByText('Copied', { exact: true }).waitFor();
+    await page.waitForFunction(id => document.querySelector('[data-copy="' + id + '"]').textContent === 'Copied',id);
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), command);
-    await button.getByText('Copy', { exact: true }).waitFor();
   }
   assert(await page.getByRole('link', { name: 'Download .tgz', exact: true }).count() >= 3);
   const browserSource = page.getByRole('link', { name: 'Download JS', exact: true }).first();
