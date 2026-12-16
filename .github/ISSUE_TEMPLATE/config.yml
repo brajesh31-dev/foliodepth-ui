@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Installation or integration question
+    url: https://github.com/brajesh31-dev/foliodepth-ui/discussions/categories/q-a
+    about: Ask a question after trying the isolated gallery demo.
+  - name: Suggest a new interaction
+    url: https://github.com/brajesh31-dev/foliodepth-ui/discussions/categories/ideas
+    about: Describe the user task and what the current controls are missing.
+  - name: Report a security issue privately
+    url: https://github.com/brajesh31-dev/foliodepth-ui/security/policy
+    about: Read how to report sensitive findings without posting them publicly.
